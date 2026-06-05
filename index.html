@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karakul International School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="1000008435.png">
+    <style>
+            :root {
+                --primary: #20ad96;
+                --dark: #0f172a;
+                --gray: #64748b;
+                --light: #f8fafc;
+            }
+
+            * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+            body { background-color: #ffffff; color: var(--dark); overflow-x: hidden; }
+
+            /* --- HEADER --- */
+            .header {
+                position: fixed; top: 0; width: 100%; height: 13%;  padding: 8px 8%;
+                background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+                z-index: 1000; display: flex; align-items: center; justify-content: space-between;
+                border-bottom: 1px solid rgba(0,0,0,0.03);
+            }
+           
+            .logo { font-weight: 800; font-size: 22px; text-decoration: none; color: inherit; z-index: 10001; }
+            .logo span { color: var(--primary); }
+
+            .nav-menu { display: flex; gap: 30px; list-style: none; }
+            .nav-menu a { text-decoration: none; color: var(--gray); font-weight: 600; font-size: 14px; transition: 0.3s; }
+            .nav-menu a:hover { color: var(--primary); }
+
+            .btn-auth { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+            .btn-auth:hover { opacity: 0.9; transform: translateY(-2px); }
+
+            /* --- HAMBURGER --- */
+
+            
+            .hamburger {
+                display: none; flex-direction: column; gap: 6px; cursor: pointer;
+                z-index: 10001; background: none; border: none; outline: none;
+            }
+            .hamburger span { display: block; width: 28px; height: 3px; background: var(--dark); border-radius: 3px; transition: 0.3s; }
+
+            /* --- HERO --- */
+            .hero { 
+                padding: 160px 8% 80px; 
+                max-width: 1400px; margin: 0 auto;
+                display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+            }
+            
+            .hero-content h1 { 
+                font-size: clamp(38px, 4.5vw, 18px);
+                line-height: 1.1; font-weight: 800; margin-bottom: 25px; 
+            }
+            .hero-content h1 span { color: var(--primary); }
+            .hero-content p { 
+                color: var(--gray); font-size: 17px; 
+                margin-bottom: 40px; max-width: 500px; line-height: 1.6; 
+            }
+                .hero-btns button {
+                    opacity: 1 !important;
+            
+                }
+
+            .hero-btns { display: flex; gap: 15px; }
+            .btn-main { 
+                
+                padding: 18px 35px; border-radius: 12px; font-weight: 700; font-size: 16px; 
+                cursor: pointer; transition: 0.3s; border: none; 
+        
+
+
+
+            }
+            .btn-fill { background: var(--primary); color: white; }
+            .btn-fill:hover { background-color: #18a089; 
+    box-shadow: 0 10px 25px rgba(32, 173, 150, 0.25); transition: 0.4s ease; }
+            .btn-ghost { background: var(--light); color: var(--primary); }
+
+            /* VISUAL BLOCK */
+            .hero-visual { position: relative; display: flex; justify-content: center; z-index: 1; }
+            .circle-wrap { 
+                width: clamp(320px, 35vw, 480px); height: clamp(320px, 35vw, 480px); 
+                background: var(--primary); border-radius: 50%; position: relative; 
+            }
+            .hero-img { 
+                position: absolute; bottom: 18px; height: 86%; left: 50%; transform: translateX(-50%);
+                z-index: 2; pointer-events: none; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));
+            }
+
+
+            .hero-img {
+    animation: heroBounce 2.5s ease-in-out infinite;
+}
+
+@keyframes heroBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+            .f-card {
+                position: absolute; background: white; padding: 15px 20px; border-radius: 15px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 12px; z-index: 5;
+                animation: float 4s ease-in-out infinite;
+            }
+            .c-1 { top: 20%; left: -40px; }
+            .c-2 { top: 5%; right: -20px; animation-delay: 1    s; }
+            .c-3 { bottom: 15%; right: -30px; animation-delay: 2s; }
+
+            @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+
+
+
+
+
+
+
+
+
+
+
+.hero-tags {
+    display: inline-block;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    justify-content: center;
+}
+
+.hero-tags span {
+    background: var(--light);
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 5px 15px rgba(32,173,150,0.2);
+    transition: all 0.3s ease;
+    cursor: default;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+.hero-tags span:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(32,173,150,0.3);
+}
+
+.hero-tags span {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInTag 0.8s ease forwards;
+}
+
+.hero-tags span:nth-child(1) { animation-delay: 0.2s; }
+.hero-tags span:nth-child(2) { animation-delay: 0.4s; }
+.hero-tags span:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeInTag {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+
+
+            /* --- SERVICES --- */
+            .services { padding: 100px 8%; position: relative; z-index: 1; }
+            .services h2 { 
+                font-size: clamp(28px, 3.5vw, 42px); font-weight: 800; 
+                text-align: center; margin-bottom: 60px; line-height: 1.2; 
+            }
+            
+            .services-grid { 
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+                gap: 30px; max-width: 1200px; margin: 0 auto; 
+            }
+            .s-card { 
+                padding: 45px 35px; border-radius: 24px; background: #ffffff; 
+                border: 1px solid #f0f0f0; transition: 0.4s;
+            }
+            .s-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+            .s-card.active { background: var(--primary); color: white; border-color: var(--primary); }
+            .s-card h3 { font-size: 22px; font-weight: 800; margin: 20px 0 12px; }
+            .s-card p { opacity: 0.8; font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+
+
+
+
+
+
+
+
+
+
+
+            /* --- POPULAR CLASSES --- */
+            .popular { 
+                padding: 80px 8%; 
+                background-color: #ffffff; 
+            }
+            
+            .popular-header { 
+                display: flex; 
+                justify-content: space-between; 
+                align-items: flex-end; 
+                margin-bottom: 50px; 
+            }
+            
+            .popular-header-text span { 
+                color: var(--primary); 
+                font-weight: 700; 
+                font-size: 14px; 
+                text-transform: uppercase; 
+                letter-spacing: 1px;
+            }
+            
+            .popular-header-text h2 { 
+                font-size: clamp(28px, 3.5vw, 36px); 
+                font-weight: 800; 
+                margin-top: 10px; 
+            }
+
+            .class-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 30px;
+                margin-bottom: 50px;
+            }
+
+            .class-card {
+                background: #fff;
+                border: 1px solid #f1f5f9;
+                border-radius: 24px;
+                padding: 16px;
+                transition: 0.3s ease;
+            }
+
+            .class-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            }
+
+            .class-img-box {
+                position: relative;
+                width: 100%;
+                height: 210px;
+                border-radius: 18px;
+                overflow: hidden;
+                margin-bottom: 20px;
+            }
+
+            .class-img-box img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .class-badge {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                background: rgba(255, 255, 255, 0.9);
+                backdrop-filter: blur(4px);
+                padding: 6px 12px;
+                border-radius: 10px;
+                font-size: 12px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .class-content .category {
+                color: var(--primary);
+                font-weight: 700;
+                font-size: 13px;
+                margin-bottom: 10px;
+                display: block;
+            }
+
+            .class-content h3 {
+                font-size: 20px;
+                font-weight: 800;
+                margin-bottom: 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .class-content p {
+                color: var(--gray);
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+
+            .class-footer {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding-top: 15px;
+                border-top: 1px solid #f1f5f9;
+            }
+
+            .instructor {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .instructor img {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            .instructor-info b {
+                display: block;
+                font-size: 14px;
+            }
+
+            .instructor-info span {
+                font-size: 12px;
+                color: var(--gray);
+            }
+
+            .class-price {
+                font-size: 20px;
+                font-weight: 800;
+                color: var(--primary);
+            }
+
+            .btn-center {
+                text-align: center;
+            }
+
+            .btn-outline {
+                padding: 14px 30px;
+                border: 1px solid #e2e8f0;
+                background: transparent;
+                border-radius: 12px;
+                font-weight: 700;
+                color: var(--gray);
+                cursor: pointer;
+                transition: 0.3s;
+            }
+
+            .btn-outline:hover {
+                border-color: var(--primary);
+                color: var(--primary);
+                background: var(--light);
+            }
+
+      
+            @media (max-width: 768px) {
+                .popular-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            }
+
+            /* --- RESPONSIVE --- */
+            @media (max-width: 1024px) {
+                .hero { grid-template-columns: 1fr; text-align: center; padding-top: 140px; }
+                .hero-content p { margin: 0 auto 35px; }
+                .hero-btns { justify-content: center; }
+                .hero-visual { margin-top: 60px; }
+            }
+
+            @media (max-width: 768px) {
+                .hamburger { display: flex; }
+                .btn-auth { display: none; }
+                .f-card { display: none; }
+                .circle-wrap { width: 280px; height: 280px; }
+
+                .nav-menu {
+                    position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                    background: white; flex-direction: column; justify-content: center;
+                    align-items: center; transition: 0.4s ease-in-out;
+                    z-index: 10000; /* ВЫШЕ ЧЕМ ВСЕ ОБЪЕКТЫ */
+                }
+                .nav-menu.active { right: 0; }
+                .nav-menu li { margin: 20px 0; }
+                .nav-menu a { font-size: 24px; color: var(--dark); }
+
+                /* Анимация гамбургера */
+                .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+                .hamburger.active span:nth-child(2) { opacity: 0; }
+                .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            /* --- TUTORS SECTION --- */
+            .tutors {
+                padding: 100px 8%;
+                background-color: #ffffff;
+                text-align: center;
+            }
+
+            .tutors-header span {
+                color: var(--primary);
+                font-weight: 700;
+                font-size: 14px;
+                display: block;
+                margin-bottom: 10px;
+                text-transform: uppercase;
+            }
+
+            .tutors-header h2 {
+                font-size: clamp(28px, 4vw, 40px);
+                font-weight: 800;
+                margin-bottom: 20px;
+                color: var(--dark);
+            }
+
+            .tutors-header p {
+                color: var(--gray);
+                max-width: 750px;
+                margin: 0 auto 60px;
+                line-height: 1.6;
+            }
+
+            .tutors-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 30px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .tutor-card {
+                background: #fff;
+                padding: 45px 30px;
+                border-radius: 24px;
+                border: 1px solid #f1f5f9;
+                transition: all 0.4s ease;
+            }
+
+        
+            .tutor-card:hover {
+                transform: translateY(-12px);
+                border-color: var(--primary);
+                box-shadow: 0 20px 40px rgba(32, 173, 150, 0.08);
+            }
+
+            .tutor-img {
+                width: 100px;
+                height: 100px;
+                border-radius: 50%;
+                object-fit: cover;
+                margin-bottom: 25px;
+            }
+
+            .tutor-card h3 {
+                font-size: 19px;
+                font-weight: 800;
+                margin-bottom: 8px;
+                color: var(--dark);
+            }
+
+            .tutor-role {
+                color: var(--primary);
+                font-size: 13px;
+                font-weight: 700;
+                margin-bottom: 15px;
+                display: block;
+                line-height: 1.4;
+            }
+
+            .tutor-bio {
+                color: var(--gray);
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 25px;
+            }
+
+     
+            .tutor-socials {
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .tutor-socials a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                background: #f8fafc;
+                border-radius: 50%;
+                transition: 0.3s;
+            }
+
+            .tutor-socials svg {
+                width: 18px;
+                height: 18px;
+                fill: #94a3b8;
+                transition: 0.3s;
+            }
+
+
+            .tutor-socials a:hover {
+                background: var(--primary);
+            }
+
+            .tutor-socials a:hover svg {
+                fill: white;
+            }
+
+
+
+
+
+
+
+
+
+
+            /* --- TESTIMONIALS SECTION --- */
+            .testimonials {
+                padding: 100px 8%;
+                background-color: #f0f9f8; 
+                text-align: center;
+            }
+
+            .testimonial-container {
+                max-width: 900px;
+                margin: 0 auto;
+                min-height: 400px; 
+            }
+
+            .testimonial-logo {
+                width: 110px;
+                margin-bottom: 40px;
+            }
+
+            .testimonial-content {
+                display: none; 
+            }
+
+            .testimonial-content.active {
+                display: block;
+                animation: fadeInTestimonial 0.6s ease;
+            }
+
+            @keyframes fadeInTestimonial {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .testimonial-text {
+                font-size: clamp(24px, 3vw, 36px);
+                font-weight: 700;
+                color: #1e293b;
+                line-height: 1.4;
+                margin-bottom: 40px;
+            }
+
+            .testimonial-author {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .author-img {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            .author-info h4 {
+                font-size: 16px;
+                font-weight: 800;
+                margin-bottom: 4px;
+            }
+
+            .author-info p {
+                font-size: 14px;
+                color: var(--gray);
+            }
+
+   
+            .dots {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 50px;
+            }
+
+            .dot {
+                width: 10px;
+                height: 10px;
+                background: #e2e8f0;
+                border-radius: 50%;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .dot.active {
+                background: var(--primary);
+                width: 25px;
+                border-radius: 10px;
+            }
+
+
+
+
+            
+
+            
+
+            /* --- BLOG SECTION --- */
+            .blogs {
+                padding: 100px 8%;
+                background-color: #ffffff;
+            }
+
+            .blogs-title {
+                font-size: 32px;
+                font-weight: 800;
+                margin-bottom: 50px;
+                color: #1e293b;
+            }
+
+            .blogs-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+       
+            .blogs-left {
+                display: flex;
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .blog-card-small {
+                display: flex;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .blog-card-small img {
+                width: 200px;
+                height: 140px;
+                border-radius: 12px;
+                object-fit: cover;
+            }
+
+           
+            .blog-card-large img {
+                width: 100%;
+                height: 320px;
+                border-radius: 12px;
+                object-fit: cover;
+                margin-bottom: 25px;
+            }
+
+            .blog-date {
+                color: var(--primary);
+                font-size: 13px;
+                font-weight: 700;
+                margin-bottom: 10px;
+                display: block;
+            }
+
+            .blog-card h3 {
+                font-size: 20px;
+                font-weight: 800;
+                margin-bottom: 12px;
+                line-height: 1.3;
+            }
+
+            .blog-card p {
+                color: var(--gray);
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 15px;
+            }
+
+            .blog-tags {
+                display: flex;
+                gap: 10px;
+            }
+
+            .tag {
+                padding: 5px 12px;
+                border-radius: 20px;
+                font-size: 11px;
+                font-weight: 700;
+            }
+
+            .tag-research { background: #fff1f2; color: #f43f5e; }
+            .tag-uiux { background: #f0f9ff; color: #0ea5e9; }
+            .tag-programming { background: #fefce8; color: #ca8a04; }
+            .tag-dev { background: #fdf2f8; color: #db2777; }
+
+       
+            @media (max-width: 992px) {
+                .blogs-container { grid-template-columns: 1fr; }
+                .blog-card-small { flex-direction: column; }
+                .blog-card-small img { width: 100%; height: 200px; }
+            }
+
+
+
+
+
+
+
+
+
+
+
+            /* --- FOOTER SECTION --- */
+            footer {
+                background-color: #0f172a; 
+                color: #94a3b8; 
+                padding: 80px 5.6% 40px ;
+           
+            }
+
+            .footer-top {
+                display: grid;
+                grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+                gap: 40px;
+                margin-bottom: 80px;
+            }
+
+            .footer-brand .logo-text {
+                color: #ffffff;
+                font-size: 24px;
+                font-weight: 800;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .footer-brand p {
+                line-height: 1.6;
+                font-size: 15px;
+                max-width: 250px;
+            }
+
+            .footer-column h4 {
+                color: #ffffff;
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 25px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .footer-column ul {
+                list-style: none;
+            }
+
+            .footer-column ul li {
+                margin-bottom: 15px;
+            }
+
+            .footer-column ul li a {
+                color: #94a3b8;
+                text-decoration: none;
+                font-size: 15px;
+                transition: 0.3s;
+            }
+
+            .footer-column ul li a:hover {
+                color: var(--primary);
+            }
+
+     
+            .badge-new {
+                background: #ffffff;
+                color: #0f172a;
+                font-size: 10px;
+                padding: 2px 8px;
+                border-radius: 10px;
+                margin-left: 8px;
+                font-weight: 800;
+            }
+
+       
+            .footer-bottom {
+                border-top: 1px solid #1e293b;
+                padding-top: 40px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .copyright {
+                font-size: 14px;
+            }
+
+            .footer-socials-bottom {
+                display: flex;
+                gap: 20px;
+            }
+
+            .footer-socials-bottom a svg {
+                width: 20px;
+                height: 20px;
+                fill: #94a3b8;
+                transition: 0.3s;
+            }
+
+            .footer-socials-bottom a:hover svg {
+                fill: #ffffff;
+            }
+
+   
+            @media (max-width: 992px) {
+                .footer-top { grid-template-columns: 1fr 1fr; }
+                .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+            }
+
+
+
+
+            .s-card.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+         
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+
+  
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+       
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+    .s-card.visible:hover, .class-card.visible:hover, .tutor-card.visible:hover {
+        transform: translateY(-10px); 
+    }
+
+
+
+
+
+
+    .s-card, .class-card, .tutor-card {
+        border: 2px solid #000 !important; 
+        box-shadow: 8px 8px 0px #000; 
+        transition: 0.2s all ease-in-out;
+    }
+
+    .s-card:hover, .class-card:hover, .tutor-card:hover {
+        transform: translate(-4px, -4px); 
+        box-shadow: 12px 12px 0px var(--primary); 
+    }
+
+
+
+
+
+
+
+
+
+.header,
+.hero-content,
+.hero-btns button,
+.hero-tags span,
+.hero-img,
+.f-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 60px; /* Logotip balandligini o'zingizga moslang */
+    width: auto;  /* Eni avtomatik ravishday saqlanadi */
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.05); /* Ustiga borganda biroz kattalashish effekti */
+}
+
+/* Mobil versiya uchun moslashuv */
+@media (max-width: 768px) {
+    .logo img {
+        height: 80px; /* Mobilda biroz kichikroq logotip */
+    }
+}
+
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <img src="1000008435.png" alt="Karakul International School Logo">
+    </a>
+
+    <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="aboutus.html">Biz haqimizda</a></li>
+        <li><a href="course.html">Kurslar</a></li>
+        <li><a href="blog.html">Blog</a></li>
+         <li><a href="sat.html">SAT</a></li>
+    </ul>
+ 
+    <div class="lang-switcher" id="langSwitcher">
+        <div class="lang-current">
+            <img src="https://flagcdn.com/w20/uz.png" alt="uz" class="lang-flag">
+            <span>UZ</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" style="margin-left: 4px;"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg>
+        </div>
+     <div class="lang-dropdown">
+    <a href="index.html" class="lang-item active" data-lang="uz">
+        <img src="https://flagcdn.com/w20/uz.png" alt="uz">
+        O'zbekcha
+    </a>
+    <a href="indexru.html" class="lang-item" data-lang="ru">
+        <img src="https://flagcdn.com/w20/ru.png" alt="ru">
+        Русский
+    </a>
+    <a href="indexen.html" class="lang-item" data-lang="en">
+        <img src="https://flagcdn.com/w20/gb.png" alt="en">
+        English
+    </a>
+</div>
+    </div>
+
+    <a href="aboutus.html">
+        <button class="btn-auth">Aloqa</button>
+    </a>
+
+    <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+
+</header>
+
+
+
+
+
+<style>
+
+
+/* Цвет текста для активного языка */
+.lang-item.active {
+    color: #2ecc71; /* Твой зеленый цвет */
+    font-weight: 700;
+    background: var(--light); /* Легкий фон для выделения */
+}
+
+/* Стили для картинок, чтобы были одинаковыми */
+.lang-item img, .lang-current img {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    border-radius: 2px;
+}/* Переключатель языков */
+
+.lang-dropdown .lang-item img {
+    width: 20px;          /* Фиксированная ширина */
+    height: 15px;         /* Фиксированная высота (пропорция флага) */
+    object-fit: cover;    /* Сохраняет пропорции, обрезая лишнее, если нужно */
+    border-radius: 2px;   /* Легкое закругление углов для красоты */
+    display: block;       /* Убирает отступы снизу */
+}
+
+/* Дополнительно: выравнивание текста по центру относительно картинки */
+.lang-item {
+    display: flex;
+    align-items: center; /* Выравнивает флаг и текст по вертикали */
+    gap: 10px;           /* Отступ между флагом и текстом */
+}
+.lang-switcher {
+    position: relative;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 -150px;
+    z-index: 1001;
+}
+
+.lang-current {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--light);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.lang-current:hover {
+    background: #f1f5f9;
+}
+
+.lang-flag {
+    width: 20px;
+    height: auto;
+    border-radius: 2px;
+}
+
+.lang-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    width: 140px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.lang-switcher.active .lang-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lang-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: var(--gray);
+    transition: 0.2s;
+}
+
+.lang-item:hover {
+   
+    color: var(--primary);
+}
+
+.lang-item.active {
+    color: var(--primary);
+}
+
+/* На мобильных устройствах */
+@media (max-width: 768px) {
+    .lang-switcher {
+        margin-left: auto; /* Прижимаем к гамбургеру */
+        margin-right: 15px;
+    }
+}</style>
+
+
+
+<script>
+    const langSwitcher = document.getElementById('langSwitcher');
+    const langItems = document.querySelectorAll('.lang-item');
+    const currentImg = langSwitcher.querySelector('.lang-current img');
+    const currentText = langSwitcher.querySelector('.lang-current span');
+
+    // Функция для применения активного состояния
+    function setLanguageUI(lang) {
+        langItems.forEach(item => {
+            // Убираем активный класс у всех
+            item.classList.remove('active');
+            
+            // Если data-lang совпадает с выбранным, делаем его зеленым
+            if (item.getAttribute('data-lang') === lang.toLowerCase()) {
+                item.classList.add('active');
+                
+                // Обновляем главную кнопку в хедере
+                currentText.innerText = lang.toUpperCase();
+                currentImg.src = item.querySelector('img').src;
+            }
+        });
+    }
+
+    // 1. ПРОВЕРКА ПРИ ЗАГРУЗКЕ
+    const savedLang = localStorage.getItem('selectedLang') || 
+                     (window.location.pathname.includes('indexru.html') ? 'ru' : 'uz');
+    
+    setLanguageUI(savedLang);
+
+    // 2. ЛОГИКА КЛИКА
+    langSwitcher.addEventListener('click', (e) => {
+        langSwitcher.classList.toggle('active');
+        e.stopPropagation();
+    });
+
+    document.addEventListener('click', () => langSwitcher.classList.remove('active'));
+
+    langItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const lang = this.getAttribute('data-lang');
+            localStorage.setItem('selectedLang', lang); // Запоминаем выбор
+            // setLanguageUI(lang); // Применяем визуально сразу (необязательно, так как будет переход)
+        });
+    });
+</script>
+    <main class="hero">
+        <div class="hero-content">
+            <h1>KARAKUL<span> INTERNATIONAL SCHOOL</span>—<span>  Ilm  va  ilmlilarni </span> qadrlaydigan  maskan!</h1>
+            <p>Karakul International School bilan zamonaviy va amaliy bilimlarni o‘rganing. Kuchli ustozlar va real natijalar sizni kutmoqda.</p>
+            <div class="hero-btns">
+                <a href="aboutus.html">
+                <button class="btn-main btn-fill" >Boshlash </button>
+                </a>
+                <a href="aboutus.html">
+                <button class="btn-main btn-ghost">Bepul sinov </button>
+                </a>
+               
+            </div>
+
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="circle-wrap">
+                <img src="—Pngtree—portrait of a young male_19532775 (1)(1)(1).png" alt="Student" class="hero-img">
+                <div class="f-card c-1"><b>5+</b> <span>Kurslar</span></div>
+                <div class="f-card c-2"><b>500+</b> <span>O'quvchilar</span></div>
+                <div class="f-card c-3"><b>30+</b> <span>O'qituvchilar</span></div>
+            </div>
+
+            
+        </div>
+    </main>
+
+    <section class="services">
+        <h2>Bizning kurslar:<br>Sifatli ta’lim - Yuksak natija.</h2>
+        
+        <div class="services-grid">
+            <div class="s-card active">
+                <div style="font-size: 30px;">➗</div>
+                <h3>Matematika Kursi</h3>
+                <p>Imtihonlarga tayyorlov: OTM, SAT va olimpiadalarda yuqori natija kafolati.</p>
+                <a href="course.html" style="color:white; font-weight:700; text-decoration:none; font-size:14px;">Batafsil →</a>
+            </div>
+            <div class="s-card">
+                <div style="font-size: 30px;">📚</div>
+                <h3>Ingliz Tili Kursi</h3>
+                <p>IELTS & CEFR: Xalqaro va milliy sertifikatlar uchun maxsus tayyorgarlik.</p>
+                <a href="course.html" style="color:var(--primary); font-weight:700; text-decoration:none; font-size:14px;">Batafsil →</a>
+            </div>
+            <div class="s-card">
+                <div style="font-size: 30px;">🧪</div>
+                <h3>Fanlar Kursi</h3>
+    
+                <p>Fizika, Ona tili va boshqa fanlardan interaktiv darslar.</p>
+            
+
+                <a href="course.html" style="color:var(--primary); font-weight:700; text-decoration:none; font-size:14px;">Batafsil →</a>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+    <section class="courses-section">
+    <div class="container">
+        
+        <div class="section-header">
+            <span class="badge">Akademik Kurslar</span>
+            <h2 class="main-title">Kelajagingizni biz bilan quring</h2>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card math">
+                <div class="image-wrapper">
+                    <div class="bg-symbol">∑</div>
+                    <div class="achievement-badge">
+                        <span class="count">80+</span>
+                        <span class="text">Sertifikatlar</span>
+                    </div>
+                    <span class="duration-pill">OTM + SAT</span>
+                </div>
+                <div class="card-body">
+                    <span class="category">Aniq fanlar</span>
+                    <a href="aboutus.html" style="text-decoration: none">
+                    <h3>Matematika <span class="arrow">→</span></h3>
+                    </a>
+                    <p>Milliy test tizimi va xalqaro SAT standartlari asosida mukammal tayyorgarlik.</p>
+                    <div class="card-footer">
+                        <span class="tag">#Milliy Sertifikat</span>
+                        <span class="tag">#SAT 1450+</span>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="course-card english">
+                <div class="image-wrapper">
+                    <div class="bg-symbol">A+</div>
+                    <div class="achievement-badge">
+                        <span class="count">70+</span>
+                        <span class="text">IELTS & CEFR</span>
+                    </div>
+                    <span class="duration-pill">IELTS 7.5+</span>
+                </div>
+                <div class="card-body">
+                    <span class="category">Tillar</span>
+                    <a href="aboutus.html" style="text-decoration: none">
+                    <h3>Ingliz Tili <span class="arrow">→</span></h3>
+                    </a>
+                    <p>Akademik IELTS va CEFR imtihonlariga innovatsion metodika orqali tayyorlov.</p>
+                    <div class="card-footer">
+                        <span class="tag">#IELTS 7.5+</span>
+                        <span class="tag">#Speaking Club</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card other-subjects">
+                <div class="image-wrapper">
+                    <div class="bg-symbol">📚</div>
+                    <span class="duration-pill">Barcha yo'nalishlar</span>
+                </div>
+                <div class="card-body">
+                    <span class="category">Ijtimoiy fanlar</span>
+                    <a href="aboutus.html" style="text-decoration: none">
+                    <h3>Boshqa fanlar <span class="arrow">→</span></h3>
+                    </a>
+                    <p>Ona tili, Tarix, Fizika, Huquq, Adabiyot va Biologiya yo'nalishlari bo'yicha milliy test tizimiga tayyorgarlik.</p>
+                    <div class="card-footer">
+                        <span class="tag">#Ona tili</span>
+                        <span class="tag">#Tarix</span>
+                        <span class="tag">#Biologiya</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+<style>/* 1. Reset va Shrift */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+.courses-section {
+    padding: 100px 0;
+    background-color: #fcfcfd;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1a1a1a;
+}
+
+/* 2. Container (Markazlashtirish) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* 3. Sarlavha qismi */
+.section-header {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+.badge {
+    background: #eefdfa;
+    color: #20ad96;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.main-title {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    margin: 20px 0;
+    color: #0f172a;
+}
+
+.header-line {
+    width: 60px;
+    height: 4px;
+    background: #20ad96;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* 4. Grid sistemasi */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+    justify-content: center;
+}
+
+/* 5. Kartochka dizayni */
+.course-card {
+    background: #ffffff;
+    border-radius: 28px;
+    border: 1px solid #f0f0f0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.course-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 32px 64px -12px rgba(15, 23, 42, 0.12);
+    border-color: #20ad96;
+}
+
+/* 6. Image Wrapper */
+.image-wrapper {
+    height: 200px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.bg-symbol {
+    font-size: 140px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.1);
+    transition: 0.5s ease;
+}
+
+.course-card:hover .bg-symbol {
+    transform: scale(1.2) rotate(-5deg);
+    color: rgba(255, 255, 255, 0.18);
+}
+
+/* 7. Achievement Badge (Social Proof) */
+.achievement-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 15px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    z-index: 2;
+}
+
+.achievement-badge .count {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.achievement-badge .text {
+    font-size: 9px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-align: center;
+}
+
+.duration-pill {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* 8. Card Body */
+.card-body {
+    padding: 32px;
+}
+
+.category {
+    font-size: 11px;
+    font-weight: 800;
+    color: #20ad96;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-body h3 {
+    font-size: 24px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #0f172a;
+}
+
+.arrow {
+    font-size: 18px;
+    color: #cbd5e1;
+    transition: 0.3s;
+}
+
+.course-card:hover .arrow {
+    transform: translate(4px, -4px);
+    color: #20ad96;
+}
+
+.card-body p {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 15px;
+    margin-bottom: 24px;
+}
+
+/* 9. Footer va Teglar */
+.card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 24px;
+    border-top: 1px solid #f8fafc;
+}
+
+.tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* Maxsus Ranglar */
+.math .image-wrapper { background: linear-gradient(135deg, #20ad96, #115e59); }
+.english .image-wrapper { background: linear-gradient(135deg, #4f46e5, #3730a3); }
+.other-subjects .image-wrapper { background: linear-gradient(135deg, #f59e0b, #9a3412); }</style>
+
+
+
+    
+
+
+
+<!-- <section class="testimonials">
+        <div class="testimonial-container">
+            <img src="png-klev-club-rjk8-p-znachok-otzivi-png-4.png" alt="Logo" class="testimonial-logo">
+            
+            <div class="testimonial-content active">
+                <h2 class="testimonial-text">
+                    "Kurslar ajoyib! Bu yangi kareraga start berish yoki bilimlarni yangilashni istaganlar uchun mukammal platforma."
+                </h2>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Jacob Jones" class="author-img">
+                    <div class="author-info">
+                        <h4>Jasur Xudoyberdiyev</h4>
+                        <p>Talaba, Toshkent Davlat Universiteti</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-content">
+                <h2 class="testimonial-text">
+                    "Ingliz tili kurslari orqali so‘zlashish va tushunish darajam sezilarli yaxshilandi. Endi ingliz tilida ishonch bilan gaplashaman."
+                </h2>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Robert Fox" class="author-img">
+                    <div class="author-info">
+                        <h4>Gulnoza Karimova</h4>
+                        <p>Talaba, Buxoro Davlat Universiteti</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-content">
+                <h2 class="testimonial-text">
+                    "Fizika va kimyo laboratoriyalari tajribasi juda foydali bo‘ldi. Kurslar amaliyotga asoslangan va tushunarli."
+                </h2>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Jane Cooper" class="author-img">
+                    <div class="author-info">
+                        <h4>Davron Tursunov</h4>
+                        <p>Talaba, Nukus Davlat Universiteti</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dots">
+                <div class="dot active" onclick="changeTestimonial(0)"></div>
+                <div class="dot" onclick="changeTestimonial(1)"></div>
+                <div class="dot" onclick="changeTestimonial(2)"></div>
+            </div>
+        </div>
+    </section> -->
+
+
+    
+
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+   <style>
+    /* ASOSIY DIZAYN */
+    .testimonials {
+        padding: 60px 0;
+        background: #f8fafc;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .section-header { text-align: center; margin-bottom: 40px; }
+    .badge { background: #e2e8f0; padding: 5px 15px; border-radius: 20px; font-size: 14px; font-weight: 600; color: #64748b; }
+    .main-title { font-size: 32px; color: #0f172a; margin-top: 15px; padding: 0 10px; }
+
+    .testimonial-card {
+        max-width: 800px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 32px;
+        padding: 60px; /* Paddingni biroz kamaytirdik, reallik uchun */
+        box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quote-mark {
+        position: absolute;
+        top: 10px; right: 30px;
+        font-size: 80px; color: #e2e8f0;
+        font-family: serif; line-height: 1;
+        pointer-events: none;
+    }
+
+    .swiper-container { width: 100%; height: auto; }
+
+    .testimonial-text {
+        font-size: 20px; color: #1e293b;
+        line-height: 1.6; margin-bottom: 30px;
+        font-weight: 500;
+        position: relative;
+        z-index: 2;
+    }
+
+    .author-info { display: flex; align-items: center; gap: 15px; }
+    .author-info img { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #20ad96; }
+    .author-info h4 { margin: 0; color: #0f172a; font-size: 18px; }
+    .author-info span { color: #64748b; font-size: 13px; }
+
+   /* Nuqtalar dizayni */
+.dot {
+    height: 10px; 
+    width: 10px; 
+    margin: 0 4px; /* Bu yerda margin-top/bottom ni 0 qilamiz */
+    background-color: #cbd5e1; 
+    border-radius: 50%;
+    display: inline-block; 
+    cursor: pointer; 
+    transition: 0.3s;
+}
+
+/* Slayder ostidagi boshqaruv qismi */
+.slider-controls {
+    margin-top: 40px; /* Slayder va boshqaruvchi orasidagi masofa */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding-top: 20px; /* Nuqtalar uchun joy ochamiz */
+}
+
+/* Nuqtalar konteyneri uchun maxsus joylashuv */
+.dots.swiper-pagination {
+    position: relative !important; /* Swiper-ning default joylashuvini bekor qilamiz */
+    bottom: 0 !important;
+    display: flex;
+    align-items: center;
+}
+
+/* RESPONSIVE: Telefonlar uchun tuzatish */
+@media (max-width: 480px) {
+    .slider-controls {
+        flex-direction: column; /* Nuqtalar va tugmani ustma-ust qo'yamiz */
+        gap: 30px; /* Ularning orasida 30px masofa qoladi */
+        justify-content: center;
+    }
+    
+    .add-review-btn {
+        width: 100%; /* Tugma telefon ekranini to'liq egallaydi */
+    }
+}
+    .swiper-pagination-bullet-active {
+        width: 24px !important; border-radius: 4px !important;
+        background-color: #20ad96 !important;
+    }
+
+    .add-review-btn {
+        background: #0f172a; color: white; border: none;
+        padding: 12px 25px; border-radius: 12px;
+        cursor: pointer; font-weight: 600; transition: 0.3s;
+        white-space: nowrap;
+    }
+    .add-review-btn:hover { background: #20ad96; }
+
+    /* Modal */
+    .modal {
+        display: none; position: fixed; z-index: 1000;
+        left: 0; top: 0%; width: 100%; height: 100%;
+        background-color: rgba(0,0,0,0.5); backdrop-filter: blur(5px);
+    }
+    .modal-content {
+        background-color: white; margin: 110px auto;
+        padding: 30px; width: 90%; max-width: 450px; border-radius: 24px;
+        position: relative;
+    }
+    .close { position: absolute; right: 20px; top: 15px; font-size: 25px; cursor: pointer; }
+    #reviewForm input, #reviewForm textarea {
+        width: 100%; padding: 12px; margin: 10px 0;
+        border: 1px solid #e2e8f0; border-radius: 10px; box-sizing: border-box;
+    }
+    .submit-btn {
+        width: 100%; padding: 12px; background: #20ad96;
+        color: white; border: none; border-radius: 10px;
+        cursor: pointer; font-weight: 700; margin-top: 10px;
+    }
+
+    /* ——— RESPONSIVE (MOSLASHUVCHANLIK) ——— */
+
+    /* Planshetlar uchun (max-width: 768px) */
+    @media (max-width: 768px) {
+        .testimonial-card { padding: 40px; border-radius: 24px; }
+        .main-title { font-size: 28px; }
+        .testimonial-text { font-size: 18px; }
+        .quote-mark { font-size: 60px; right: 20px; }
+    }
+
+    /* Telefonlar uchun (max-width: 480px) */
+    @media (max-width: 480px) {
+        .testimonials { padding: 40px 0; }
+        .testimonial-card { padding: 30px 20px; border-radius: 20px; }
+        .main-title { font-size: 24px; }
+        .testimonial-text { font-size: 16px; margin-bottom: 20px; }
+        .author-info img { width: 45px; height: 45px; }
+        .author-info h4 { font-size: 16px; }
+       
+    
+        .modal-content { margin: 250px auto; padding: 20px; }
+    }
+</style>
+</head>
+<body>
+
+<section class="testimonials">
+    <div class="container">
+        <div class="section-header">
+            <span class="badge">Sharhlar</span>
+            <h2 class="main-title">O'quvchilarimiz nima deydi?</h2>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="quote-mark">“</div>
+            
+            <div class="swiper swiper-container">
+                <div class="swiper-wrapper" id="testimonial-slider">
+                    <div class="swiper-slide">
+                        <p class="testimonial-text">Yuklanmoqda...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-controls">
+                <div class="dots swiper-pagination" id="testimonial-dots"></div>
+                <button class="add-review-btn" onclick="openModal()">+ Fikr qoldirish</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Fikringiz biz uchun muhim</h3>
+            <form id="reviewForm">
+                <input type="text" id="revName" placeholder="Ismingiz" required>
+                <input type="text" id="revWork" placeholder="O'qish yoki ish joyingiz" required>
+                <textarea id="revText" placeholder="Kurs haqida fikringiz..." rows="4" required></textarea>
+                <button type="submit" class="submit-btn">Yuborish</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+
+<script>
+    // --- FIREBASE SOZLAMALARI ---
+    const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "karakintschool.firebaseapp.com",
+        databaseURL: "https://karakintschool-default-rtdb.firebaseio.com",
+        projectId: "karakintschool",
+        storageBucket: "karakintschool.appspot.com",
+        messagingSenderId: "YOUR_SENDER_ID",
+        appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database().ref('reviews');
+
+    // --- SLAYDERNI ISHGA TUSHIRISH ---
+    let swiper;
+    function initSwiper() {
+        if (swiper) swiper.destroy();
+        swiper = new Swiper('.swiper-container', {
+            loop: true,
+            autoplay: { delay: 4000 },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                bulletClass: 'dot',
+                bulletActiveClass: 'swiper-pagination-bullet-active'
+            },
+        });
+    }
+
+    // --- MA'LUMOTLARNI O'QISH ---
+    db.on('value', (snapshot) => {
+        const slider = document.getElementById('testimonial-slider');
+        slider.innerHTML = '';
+        const data = snapshot.val();
+
+        if (data) {
+            Object.values(data).reverse().forEach(item => {
+                const avatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(item.name)}&background=20ad96&color=fff`;
+                slider.innerHTML += `
+                    <div class="swiper-slide">
+                        <p class="testimonial-text">"${item.text}"</p>
+                        <div class="author-info">
+                            <img src="${avatar}" alt="User">
+                            <div>
+                                <h4>${item.name}</h4>
+                                <span>${item.work}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            initSwiper(); // Ma'lumot tushgach slayderni yoqish
+        }
+    });
+
+    // --- MA'LUMOTNI YUBORISH ---
+    document.getElementById('reviewForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const newReview = {
+            name: document.getElementById('revName').value,
+            work: document.getElementById('revWork').value,
+            text: document.getElementById('revText').value,
+            timestamp: Date.now()
+        };
+
+        db.push(newReview).then(() => {
+            alert("Fikringiz yuborildi!");
+            closeModal();
+            this.reset();
+        }).catch(err => alert("Xato: " + err.message));
+    });
+
+    // --- MODAL FUNKSIYALARI ---
+    function openModal() { document.getElementById('reviewModal').style.display = 'block'; }
+    function closeModal() { document.getElementById('reviewModal').style.display = 'none'; }
+    window.onclick = function(event) {
+        let modal = document.getElementById('reviewModal');
+        if (event.target == modal) closeModal();
+    }
+</script>
+
+
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+    .news-section {
+        padding: 60px 0;
+        background: #ffffff;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .news-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1.2fr 1.8fr; /* Chap va o'ng nisbati */
+        gap: 40px;
+    }
+
+    /* CHAP USTUN - 2 TA KICHIK YANGILIK */
+    .news-left-column {
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .news-item-small {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .small-img-box {
+        flex-shrink: 0;
+        width: 160px;
+        height: 110px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #f1f5f9;
+    }
+
+    /* O'NG USTUN - 1 TA KATTA YANGILIK */
+    .news-right-column {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .large-img-box {
+        width: 100%;
+        height: 380px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 25px;
+        background: #f1f5f9;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* MATN STILI */
+    .news-date {
+        font-size: 13px;
+        font-weight: 700;
+        color: #20ad96;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .news-title {
+        font-size: 18px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 10px;
+        line-height: 1.3;
+    }
+
+    .large-title {
+        font-size: 26px;
+    }
+
+    .news-description {
+        font-size: 14px;
+        color: #64748b;
+        line-height: 1.5;
+        margin-bottom: 12px;
+    }
+
+    /* TAGS */
+    .tag-container {
+        display: flex;
+        gap: 8px;
+    }
+
+    .tag {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    @media (max-width: 992px) {
+        .news-container { grid-template-columns: 1fr; }
+        .large-img-box { height: 300px; }
+    }
+</style>
+
+<section class="news-section">
+    <div class="news-container">
+        
+        <div class="news-left-column">
+            
+            <div class="news-item-small">
+                <div class="small-img-box">
+                    <img src="photonews/photo_1_2026-02-18_20-20-16.jpg" alt="Mukofotlar">
+                </div>
+                <div class="small-text">
+                    <span class="news-date">6 Fevral, 2026</span>
+                    <h3 class="news-title">Bilimga munosib sarmoya</h3>
+                    <p class="news-description">G‘oliblarga 150 000, 100 000 va 50 000 so‘m miqdorida pul mukofotlari topshirildi.</p>
+                    <div class="tag-container">
+                        <span class="tag">#Mukofot</span>
+                        <span class="tag">#Rag'bat</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-item-small">
+                <div class="small-img-box">
+                    <img src="photonews/photo_2_2026-02-18_20-20-16.jpg" alt="Tadbir">
+                </div>
+                <div class="small-text">
+                    <span class="news-date">6 Fevral, 2026</span>
+                    <h3 class="news-title">Ilm va ilmlilarni qadrlash</h3>
+                    <p class="news-description">KARAKUL INTERNATIONAL SCHOOL — iqtidorli o'quvchilarni doimo qo'llab-quvvatlaydi.</p>
+                    <div class="tag-container">
+                        <span class="tag">#Karakul</span>
+                        <span class="tag">#Ilm-fan</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="news-right-column">
+            <div class="large-img-box">
+                <img src="photonews/photo_3_2026-02-18_20-20-16.jpg" alt="Taqdirlash marosimi">
+            </div>
+            <div class="large-text">
+                <span class="news-date">6 Fevral, 2026</span>
+                <h2 class="news-title large-title">Fevral oyi "Blok test" g‘oliblari taqdirlandi</h2>
+                <p class="news-description">
+                    KARAKUL INTERNATIONAL SCHOOL NTMda fevral oyi natijalari sarhisob qilindi. Har bir yo‘nalish bo‘yicha eng yuqori natija ko‘rsatgan o‘quvchilarimiz tantanali ravishda taqdirlandilar. Ushbu an’anaviy rag‘batlantirish o‘quvchilar o‘rtasida sog‘lom raqobatni kuchaytirishga xizmat qiladi.
+                </p>
+                <div class="tag-container">
+                    <span class="tag">#Taqdirlash</span>
+                    <span class="tag">#Marosim</span>
+                    <span class="tag">#Fevral Natijalari</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+    
+ <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo-text">
+                          <img src="1000008435.png" alt="KIS Logo" class="logo-icon">
+                </div>
+                <p>Talabalarni bilimli va malakali qilish uchun eng yaxshi o‘quv tajribalari.</p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Kurslar</h4>
+                <ul>
+                    <li><a href="course.html">Matematika</a></li>
+                    <li><a href="course.html">Fizika</a></li>
+                    <li><a href="course.html">Ingliz tili</a></li>
+                    <li><a href="course.html">Kimyo</a></li>
+                    <li><a href="course.html">Biologiya</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Biz haqimizda</h4>
+                <ul>
+                    <li><a href="course.html">O'quv Markazi haqida</a></li>
+                    <li><a href="blog.html">Yangiliklar <span class="badge-new">New</span></a></li>
+                    <li><a href="aboutus.html">Bog‘lanish</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Ijtimoiy tarmoqlar</h4>
+                <ul>
+                    <li><a href="https://t.me/kis_ntm1">Telegram</a></li>
+                    <li><a href="https://www.instagram.com/karakulinternational_school/?e=ec0d34d3-9507-45b8-be15-aadcf4401c75&g=5">Instagram</a></li>
+                    <li><a href="https://www.youtube.com/@karakulinternationalschool/featured">YouTube</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Huquqiy</h4>
+                <ul>
+                    <li><a href="aboutus.html">Aloqa</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright">© 2026 Karakul International School O‘quv Markazi Barcha huquqlar himoyalangan.</p>
+            <div class="footer-socials-bottom">
+                 <a href="https://www.instagram.com/karakulinternational_school/?e=ec0d34d3-9507-45b8-be15-aadcf4401c75&g=5">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+</a>
+
+<a href="https://t.me/kis_ntm1">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+        <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.891 8.146l-1.92 9.044c-.145.641-.524.796-1.061.493l-2.922-2.152-1.41 1.355c-.156.156-.287.287-.588.287l.21-2.971 5.407-4.885c.235-.208-.052-.324-.366-.115l-6.683 4.207-2.88-.9c-.626-.195-.638-.626.13-.925l11.258-4.337c.521-.195.976.117.825.836z"/>
+    </svg>
+</a>
+
+<a href="https://www.youtube.com/@karakulinternationalschool/featured">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+    </svg>
+</a>
+            </div>
+        </div>
+    </footer>
+<style>.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Ikonka va matn orasidagi masofa */
+    text-decoration: none;
+}
+
+.logo-icon {
+    height: 80px; /* Logotip balandligi */
+    width: auto;  /* Eni avtomatik o'zgaradi */
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* Ustiga borganda effekt */
+.logo-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Mobil versiyada logotipni biroz kichraytirish */
+@media (max-width: 768px) {
+    .logo-icon {
+        height: 80px;
+    }
+}</style>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+    
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : 'initial';
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+            document.body.style.overflow = 'initial';
+        }));
+    </script>
+
+
+<script>
+const testimonialContainer = document.querySelector('.testimonial-container');
+const testimonials = document.querySelectorAll('.testimonial-content');
+const dots = document.querySelectorAll('.dot');
+
+let currentIndex = 0;
+
+
+function showTestimonial(index) {
+    testimonials.forEach(t => t.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    testimonials[index].classList.add('active');
+    dots[index].classList.add('active');
+    currentIndex = index;
+}
+
+
+dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => showTestimonial(i));
+});
+
+
+let startX = 0;
+let isDragging = false;
+
+testimonialContainer.addEventListener('mousedown', e => {
+    startX = e.clientX;
+    isDragging = true;
+});
+testimonialContainer.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const diff = e.clientX - startX;
+  
+});
+testimonialContainer.addEventListener('mouseup', e => {
+    if (!isDragging) return;
+    const diff = e.clientX - startX;
+    if (diff > 50) { 
+        const prevIndex = currentIndex === 0 ? testimonials.length - 1 : currentIndex - 1;
+        showTestimonial(prevIndex);
+    } else if (diff < -50) { 
+        const nextIndex = currentIndex === testimonials.length - 1 ? 0 : currentIndex + 1;
+        showTestimonial(nextIndex);
+    }
+    isDragging = false;
+});
+
+
+testimonialContainer.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+});
+testimonialContainer.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+});
+testimonialContainer.addEventListener('touchend', e => {
+    if (!isDragging) return;
+    const endX = e.changedTouches[0].clientX;
+    const diff = endX - startX;
+    if (diff > 50) { 
+        const prevIndex = currentIndex === 0 ? testimonials.length - 1 : currentIndex - 1;
+        showTestimonial(prevIndex);
+    } else if (diff < -50) { 
+        const nextIndex = currentIndex === testimonials.length - 1 ? 0 : currentIndex + 1;
+        showTestimonial(nextIndex);
+    }
+    isDragging = false;
+});
+
+</script>
+
+
+
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+        
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.s-card, .class-card, .tutor-card, .blog-card, .services h2').forEach((el) => {
+        el.classList.add('reveal');
+        observer.observe(el);
+    });
+
+
+
+
+
+
+
+
+
+
+    
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".header, .hero-content, .hero-btns button, .hero-tags span, .hero-img, .f-card");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+        });
+    }, { threshold: 0.1 });
+
+    elements.forEach(el => observer.observe(el));
+});
+</script>
+
+
+
+</body>
+</html>
