@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qorako'l Xalqaro Maktabi | SAT Markazi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #20ad96;
+            --primary-dark: #167e6d;
+            --primary-light: #ecfdf5;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --white: #ffffff;
+            --black: #000000;
+            --border: 3px solid #000000;
+            --shadow: 8px 8px 0px #000000;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--white); color: var(--dark); overflow-x: hidden; scroll-behavior: smooth; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+        .section-title {
+            font-size: clamp(30px, 5vw, 50px);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+        .section-title span { color: var(--primary); }
+
+        .neo-card {
+            background: var(--white);
+            border: var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            transition: var(--transition);
+        }
+        .neo-card:hover { transform: translate(-4px, -4px); box-shadow: 12px 12px 0px var(--primary); }
+
+        .btn-neo {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--primary);
+            color: white;
+            border: var(--border);
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 15px;
+            text-decoration: none;
+            box-shadow: 4px 4px 0px var(--black);
+            transition: 0.1s;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .btn-neo:hover { background: var(--primary-dark); transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--black); }
+        .btn-neo:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px var(--black); }
+
+        /* --- FLOATING ANIMATION --- */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(2deg); }
+        }
+        .floating { animation: float 4s ease-in-out infinite; }
+
+        /* --- UNIVERSITY HOVER --- */
+        .uni-container {
+            position: relative;
+            height: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: var(--border);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+        .uni-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease; }
+        .uni-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(32, 173, 150, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: all 0.4s ease;
+        }
+        .uni-container:hover .uni-overlay { opacity: 1; transform: translateY(0); }
+        .uni-container:hover img { transform: scale(1.1); filter: blur(2px); }
+
+        /* --- INFO PREMIUM --- */
+        .info-premium {
+            background: var(--black);
+            color: white;
+            border-radius: 25px;
+            padding: 60px 40px;
+            margin: 80px 0;
+            border: var(--border);
+            box-shadow: 10px 10px 0px var(--primary);
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .info-item { border-left: 3px solid var(--primary); padding-left: 20px; transition: 0.3s; }
+        .info-item h3 { color: var(--primary); margin-bottom: 10px; font-size: 20px; font-weight: 800; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; padding: 80px 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+
+        /* --- FULLSCREEN MODAL STYLE --- */
+        .img-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .img-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 5px solid white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 992px) { .grid-2 { grid-template-columns: 1fr; text-align: center; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <section class="grid-2">
+        <div class="reveal">
+            <h1 class="section-title">RAQAMLI <span>SAT</span> BILAN DUNYO SIZNIKI</h1>
+            <p style="font-size: 16px; color: var(--gray); margin-bottom: 25px; line-height: 1.6;">
+                Qorako'l Xalqaro Maktabi qoshidagi SAT markazi – bu AQSH, Koreya va Yevropa oliygohlari sari qo'yilgan birinchi professional qadamdir. Karakul International School o'quv markazi tez kunda o'zining maxsus SAT kurslarini o'quvchilar uchun ochishni rejalashtirmoqda.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="#" class="btn-neo">Ro'yxatdan o'tish</a>
+                <div class="neo-card" style="padding: 10px 20px; box-shadow: 4px 4px 0 var(--black); background: var(--primary-light);">
+                    <span style="font-weight: 800; color: var(--primary); font-size: 14px;">AVERAGE SCORE: 1480+</span>
+                </div>
+            </div>
+        </div>
+        <div class="reveal floating">
+            <div class="neo-card" style="padding: 10px; background: var(--black); transform: rotate(2deg);">
+                <img src="photo_2026-03-23_16-35-56.jpg" style="width: 100%; border-radius: 10px; display: block; cursor: zoom-in;" alt="Success Graph" class="zoom-img">
+            </div>
+        </div>
+    </section>
+
+    <section class="info-premium reveal">
+        <h2 style="font-size: 28px; text-align: center; font-weight: 900; text-transform: uppercase;">SAT Digital: Rasmiy ma'lumotlar</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <h3>FORMAT</h3>
+                <p style="font-size: 14px; opacity: 0.9;">SAT to'liq raqamli bo'ldi. Test "Bluebook" ilovasida topshiriladi. Savollar adaptive usulda beriladi.</p>
+            </div>
+            <div class="info-item">
+                <h3>MODULES</h3>
+                <p style="font-size: 14px; opacity: 0.9;">Reading & Writing va Math bo'limlari. Har biri 2 ta modulga bo'lingan. Jami 98 ta savol.</p>
+            </div>
+            <div class="info-item">
+                <h3>SCORING</h3>
+                <p style="font-size: 14px; opacity: 0.9;">Maksimal ball 1600. Har bir bo'lim 800 ballgacha baholanadi. Natijalar juda tez chiqadi.</p>
+            </div>
+            <div class="info-item">
+                <h3>TIMING</h3>
+                <p style="font-size: 14px; opacity: 0.9;">Jami 2 soat 14 minut. Bu eski SAT formatidan ancha qisqaroq va qulayroq.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 60px 0;">
+        <h2 class="section-title">TOP <span>UNIVERSITETLAR</span></h2>
+        <div class="grid-3 reveal">
+            <div class="uni-container">
+                <img src="https://images.unsplash.com/photo-1622397333309-3056849bc70b?q=80&w=400" class="zoom-img">
+                <div class="uni-overlay">
+                    <h3 style="font-weight: 800;">HARVARD</h3>
+                    <p style="font-size: 13px; margin: 10px 0;">Dunyoning №1 universiteti. Ivy League a'zosi.</p>
+                    <div style="background: black; padding: 5px 15px; border-radius: 8px; font-weight: 800;">SAT: 1540+</div>
+                </div>
+            </div>
+            <div class="uni-container">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756ebafe3?q=80&w=400" class="zoom-img">
+                <div class="uni-overlay">
+                    <h3 style="font-weight: 800;">MIT</h3>
+                    <p style="font-size: 13px; margin: 10px 0;">Texnologiya va IT bo'yicha dunyoda tengsiz.</p>
+                    <div style="background: black; padding: 5px 15px; border-radius: 8px; font-weight: 800;">SAT: 1560+</div>
+                </div>
+            </div>
+            <div class="uni-container">
+                <img src="https://images.unsplash.com/photo-1592066415037-377397e6827c?q=80&w=400" class="zoom-img">
+                <div class="uni-overlay">
+                    <h3 style="font-weight: 800;">STANFORD</h3>
+                    <p style="font-size: 13px; margin: 10px 0;">Innovatsiyalar va startaplar markazi.</p>
+                    <div style="background: black; padding: 5px 15px; border-radius: 8px; font-weight: 800;">SAT: 1520+</div>
+                </div>
+            </div>
+            <div class="uni-container">
+                <img src="https://images.unsplash.com/photo-1590012314607-cda9d9b6a919?q=80&w=400" class="zoom-img">
+                <div class="uni-overlay">
+                    <h3 style="font-weight: 800;">NYU</h3>
+                    <p style="font-size: 13px; margin: 10px 0;">New Yorkning qoq markazidagi top oliygoh.</p>
+                    <div style="background: black; padding: 5px 15px; border-radius: 8px; font-weight: 800;">SAT: 1480+</div>
+                </div>
+            </div>
+            <div class="uni-container">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=400" class="zoom-img">
+                <div class="uni-overlay">
+                    <h3 style="font-weight: 800;">YALE</h3>
+                    <p style="font-size: 13px; margin: 10px 0;">Huquq va gumanitar fanlar yetakchisi.</p>
+                    <div style="background: black; padding: 5px 15px; border-radius: 8px; font-weight: 800;">SAT: 1510+</div>
+                </div>
+            </div>
+            <div class="uni-container">
+                <img src="https://images.unsplash.com/photo-1461391744318-94067330c522?q=80&w=400" class="zoom-img">
+                <div class="uni-overlay">
+                    <h3 style="font-weight: 800;">PRINCETON</h3>
+                    <p style="font-size: 13px; margin: 10px 0;">Ilmiy tadqiqotlar bo'yicha dunyo giganti.</p>
+                    <div style="background: black; padding: 5px 15px; border-radius: 8px; font-weight: 800;">SAT: 1530+</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reveal" style="margin-top: 40px; text-align: center;">
+            <h3 style="font-weight: 800; font-size: 22px; color: var(--dark);">UShBU BALLAR BILAN QAYERGA TOPSHIRISH MUMKIN?</h3>
+            <p style="margin-top: 15px; font-size: 15px; color: var(--gray); line-height: 1.6; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Yuqoridagi ko'rsatilgan SAT ballari dunyoning eng nufuzli oliygohlariga kirish uchun oltin kalit hisoblanadi. 1500+ ball bilan siz nafaqat o'qishga kirishingiz, balki to'liq grant (Full Scholarship) yutib olish imkoniyatiga ham ega bo'lasiz. Karakul International School markazida biz sizga aynan mana shu marralarni zabt etishda yordam beramiz.
+            </p>
+        </div>
+    </section>
+
+    <section style="padding: 60px 0;">
+        <h2 class="section-title">KO'P <span>SO'RALADI</span></h2>
+        <div class="reveal" style="max-width: 900px;">
+            <details class="neo-card" style="margin-bottom: 15px;">
+                <summary style="font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+                    SAT Digital nima degani? <span style="color:var(--primary)">+</span>
+                </summary>
+                <p style="padding: 15px; font-size: 14px; color: var(--gray); border-top: 2px dashed #000; margin-top: 10px;">
+                    Bu xalqaro test bo'lib, xorijiy universitetlarga kirishda asosiy rol o'ynaydi. Endi u to'liq kompyuterda topshiriladi.
+                </p>
+            </details>
+            <details class="neo-card" style="margin-bottom: 15px;">
+                <summary style="font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+                    Kalkulyatordan foydalanish mumkinmi? <span style="color:var(--primary)">+</span>
+                </summary>
+                <p style="padding: 15px; font-size: 14px; color: var(--gray); border-top: 2px dashed #000; margin-top: 10px;">
+                    Ha! Digital SATning barcha matematik savollari uchun Desmos kalkulyatoridan foydalanishga ruxsat berilgan.
+                </p>
+            </details>
+            <details class="neo-card" style="margin-bottom: 15px;">
+                <summary style="font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+                    Yiliga necha marta topshirish mumkin? <span style="color:var(--primary)">+</span>
+                </summary>
+                <p style="padding: 15px; font-size: 14px; color: var(--gray); border-top: 2px dashed #000; margin-top: 10px;">
+                    Xalqaro talabalar uchun yiliga 7 marta (Avgust, Oktyabr, Noyabr, Dekabr, Mart, May, Iyun) imkoniyat beriladi.
+                </p>
+            </details>
+            <details class="neo-card" style="margin-bottom: 15px;">
+                <summary style="font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+                    Superscore nima degani? <span style="color:var(--primary)">+</span>
+                </summary>
+                <p style="padding: 15px; font-size: 14px; color: var(--gray); border-top: 2px dashed #000; margin-top: 10px;">
+                    Bu turli sanalarda topshirilgan testlardan eng yuqori natijalarni tanlab olib, bitta yuqori ball qilishdir.
+                </p>
+            </details>
+            <details class="neo-card" style="margin-bottom: 15px;">
+                <summary style="font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+                    Bluebook nima? <span style="color:var(--primary)">+</span>
+                </summary>
+                <p style="padding: 15px; font-size: 14px; color: var(--gray); border-top: 2px dashed #000; margin-top: 10px;">
+                    Bu SAT testini topshirish uchun mo'ljallangan maxsus rasmiy ilova bo'lib, uni noutbukka yuklab olish shart.
+                </p>
+            </details>
+            <details class="neo-card" style="margin-bottom: 15px;">
+                <summary style="font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between;">
+                    Natijalar necha yil amal qiladi? <span style="color:var(--primary)">+</span>
+                </summary>
+                <p style="padding: 15px; font-size: 14px; color: var(--gray); border-top: 2px dashed #000; margin-top: 10px;">
+                    Olingan ballar rasman 5 yil davomida barcha universitetlar tomonidan qabul qilinadi.
+                </p>
+            </details>
+        </div>
+    </section>
+
+</div>
+
+<div class="img-modal" id="modal">
+    <img src="" id="modal-img">
+</div>
+
+<script>
+    // Reveal animation logic
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // FULLSCREEN IMAGE LOGIC
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const zoomImages = document.querySelectorAll('.zoom-img');
+
+    zoomImages.forEach(img => {
+        img.addEventListener('click', () => {
+            modal.style.display = 'flex';
+            modalImg.src = img.src;
+            document.body.style.overflow = 'hidden'; // Scrollni o'chirish
+        });
+    });
+
+    modal.addEventListener('click', () => {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Scrollni yoqish
+    });
+</script>
+
+
+
+
+</body> 
+</html>
