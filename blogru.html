@@ -1922,21 +1922,50 @@
             <p class="timetable-subtitle">Weekly Academic Timetable / Еженедельное расписание занятий</p>
         </div>
 
-        <div class="timetable-image-wrapper" id="openTimetable">
-            <img src="darsjv.jpg" alt="Karakul International School Timetable" class="timetable-img">
-            <div class="timetable-overlay-hint">
-                <span>🔍 Kattalashtirish / Zoom</span>
+        <div class="timetable-content">
+            <h3 class="table-title">📚 Время занятий</h3>
+            <div class="table-responsive">
+                <table class="kis-timetable">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Время начала</th>
+                            <th>Время окончания</th>
+                            <th>Перерыв</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>8:30</td><td>9:15</td><td>5 мин</td></tr>
+                        <tr><td>2</td><td>9:20</td><td>10:05</td><td>5 мин</td></tr>
+                        <tr><td>3</td><td>10:10</td><td>10:55</td><td>5 мин</td></tr>
+                        <tr><td>4</td><td>11:00</td><td>11:45</td><td>5 мин</td></tr>
+                        <tr><td>5</td><td>11:50</td><td>12:35</td><td>5 мин</td></tr>
+                        <tr><td>6</td><td>12:40</td><td>13:25</td><td>5 мин</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="table-title mt-4">🎓 Расписание кружков</h3>
+            <div class="table-responsive">
+                <table class="kis-timetable">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Время начала</th>
+                            <th>Время окончания</th>
+                            <th>Перерыв</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>15:00</td><td>16:30</td><td>20 мин</td></tr>
+                        <tr><td>2</td><td>16:50</td><td>18:20</td><td>—</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
     </div>
 </div>
-
-<div id="timetableLightbox" class="t-lightbox">
-    <span class="t-lightbox-close">&times;</span>
-    <img class="t-lightbox-img" id="tLightboxImg" src="" alt="Enlarged Timetable">
-</div>
-
 
 <style>
     :root {
@@ -1988,154 +2017,80 @@
         font-size: 14px;
         color: var(--t-gray);
     }
-
-    /* Rasm konteyneri */
-    .timetable-image-wrapper {
-        width: 100%;
+    
+    .timetable-content {
+        background: var(--t-light);
         border-radius: 20px;
-        overflow: hidden;
+        padding: 40px;
         box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
         border: 1px solid rgba(15, 23, 42, 0.05);
-        background: var(--t-light);
-        position: relative;
-        cursor: pointer;
     }
 
-    .timetable-img {
-        width: 100%;
-        height: auto;
-        display: block;
-        object-fit: contain;
-        transition: transform 0.4s ease;
-    }
-
-    /* Rasm ustiga sichqoncha kelganda chiqadigan effekt va matn */
-    .timetable-overlay-hint {
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(15, 23, 42, 0.4);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-
-    .timetable-overlay-hint span {
-        background: #ffffff;
+    .table-title {
+        font-size: 22px;
         color: var(--t-dark);
-        padding: 12px 24px;
-        border-radius: 30px;
+        margin-bottom: 20px;
         font-weight: 700;
-        font-size: 14px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    }
-
-    .timetable-image-wrapper:hover .timetable-overlay-hint {
-        opacity: 1;
-    }
-
-    .timetable-image-wrapper:hover .timetable-img {
-        transform: scale(1.02);
-    }
-
-    /* --- LIGHTBOX (KATTALASHGAN OYNA) STILLARI --- */
-    .t-lightbox {
-        position: fixed;
-        top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(15, 23, 42, 0.85);
-        backdrop-filter: blur(8px);
-        z-index: 999999;
         display: flex;
         align-items: center;
-        justify-content: center;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;
+        gap: 10px;
     }
 
-    .t-lightbox.active {
-        opacity: 1;
-        visibility: visible;
+    .mt-4 {
+        margin-top: 40px;
     }
 
-    .t-lightbox-img {
-        max-width: 90%;
-        max-height: 85vh;
+    .table-responsive {
+        overflow-x: auto;
         border-radius: 12px;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        transform: scale(0.9);
-        transition: transform 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        background: #fff;
     }
 
-    .t-lightbox.active .t-lightbox-img {
-        transform: scale(1);
+    .kis-timetable {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
     }
 
-    .t-lightbox-close {
-        position: absolute;
-        top: 24px; right: 32px;
+    .kis-timetable th {
+        background-color: var(--t-primary);
         color: #ffffff;
-        font-size: 44px;
-        font-weight: 300;
-        cursor: pointer;
-        transition: color 0.2s ease;
+        font-weight: 600;
+        text-align: left;
+        padding: 16px 20px;
+        font-size: 15px;
+        white-space: nowrap;
     }
 
-    .t-lightbox-close:hover {
-        color: var(--t-primary);
+    .kis-timetable td {
+        padding: 16px 20px;
+        color: #334155;
+        font-size: 15px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .kis-timetable tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    .kis-timetable tbody tr:hover {
+        background-color: #f1f5f9;
+        transform: scale(1.01);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .kis-timetable tbody tr:last-child td {
+        border-bottom: none;
     }
 
     @media (max-width: 768px) {
         .timetable-section { padding: 40px 15px; }
         .timetable-header h2 { font-size: 26px; }
-        .timetable-image-wrapper { border-radius: 12px; }
-        .t-lightbox-img { max-width: 95%; }
+        .timetable-content { padding: 25px 15px; }
+        .kis-timetable th, .kis-timetable td { padding: 12px 15px; font-size: 14px; }
     }
 </style>
-
-
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const openBtn = document.getElementById("openTimetable");
-        const lightbox = document.getElementById("timetableLightbox");
-        const lightboxImg = document.getElementById("tLightboxImg");
-        const closeBtn = document.querySelector(".t-lightbox-close");
-
-        if (openBtn && lightbox && lightboxImg) {
-            // Rasmni bosganda modalni ochish
-            openBtn.addEventListener("click", () => {
-                const mainImgSrc = openBtn.querySelector(".timetable-img").src;
-                lightboxImg.src = mainImgSrc;
-                lightbox.classList.add("active");
-                document.body.style.overflow = "hidden"; // Orqa fon skroll bo'lmaydi
-            });
-
-            // Yopish funksiyasi
-            const closeLightbox = () => {
-                lightbox.classList.remove("active");
-                document.body.style.overflow = ""; // Skrollni qaytarish
-            };
-
-            // "X" tugmasi bosilganda yopish
-            if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
-
-            // Bo'sh joy (fon) bosilganda yopish
-            lightbox.addEventListener("click", (e) => {
-                if (e.target !== lightboxImg && e.target !== closeBtn) {
-                    closeLightbox();
-                }
-            });
-
-            // Keyboard orqali (Esc) yopish
-            document.addEventListener("keydown", (e) => {
-                if (e.key === "Escape" && lightbox.classList.contains("active")) {
-                    closeLightbox();
-                }
-            });
-        }
-    });
-</script>
 <footer>
         <div class="footer-top">
             <div class="footer-brand">
