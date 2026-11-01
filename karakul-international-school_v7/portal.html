@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIS EduOS & AI Exam Platform — Karakul International School</title>
+    <link rel="icon" type="image/png" href="1000008435.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #20ad96;
+            --primary-dark: #178573;
+            --primary-light: #e6f7f4;
+            --dark: #0f172a;
+            --dark-2: #1e293b;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --purple: #6366f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+        .brand img {
+            height: 46px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-text h1 {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 700;
+            background: var(--primary-light);
+            padding: 2px 8px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        /* ROLE SWITCHER */
+        .role-tabs {
+            display: flex;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 14px;
+            gap: 4px;
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .role-tab {
+            border: none;
+            background: transparent;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .role-tab.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        .role-tab:hover:not(.active) {
+            color: var(--dark);
+        }
+
+        .back-site-btn {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark);
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 9px 16px;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .back-site-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* CONTAINER */
+        .main-container {
+            max-width: 1220px;
+            margin: 28px auto;
+            padding: 0 20px;
+        }
+
+        /* DEMO BANNER */
+        .demo-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            border-radius: 22px;
+            padding: 24px 30px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .demo-banner-left h2 {
+            font-size: clamp(18px, 2.5vw, 24px);
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .demo-banner-left h2 span {
+            color: #2dd4bf;
+        }
+
+        .demo-banner-left p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        /* MODULE SECTIONS */
+        .module-view {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .module-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS & GRIDS */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+            margin-bottom: 24px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 26px;
+            border: 2px solid #0f172a;
+            box-shadow: 6px 6px 0px #0f172a;
+            transition: 0.2s ease;
+        }
+
+        .card-soft {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 26px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .badge-green { background: var(--primary-light); color: var(--primary-dark); }
+        .badge-purple { background: #eef2ff; color: var(--purple); }
+        .badge-orange { background: #fef3c7; color: #b45309; }
+
+        /* EXAM CARDS */
+        .subject-card {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 10px 10px 0px var(--primary);
+        }
+
+        .subject-card.selected {
+            border-color: var(--primary);
+            box-shadow: 8px 8px 0px var(--primary);
+            background: #f8fffe;
+        }
+
+        .subject-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 16px;
+            background: var(--primary-light);
+        }
+
+        .subject-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subject-card p {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .subject-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark);
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        /* QUIZ BOX */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .timer-box {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-text {
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 22px;
+            color: var(--dark);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 16px 20px;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            background: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #f8fffe;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .option-btn.selected .option-letter {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 26px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(32, 173, 150, 0.25);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--dark);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* AI EXAMINER */
+        textarea.ai-input {
+            width: 100%;
+            min-height: 190px;
+            padding: 16px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            margin: 14px 0;
+        }
+
+        textarea.ai-input:focus {
+            border-color: var(--primary);
+        }
+
+        .score-circle {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #0d9488);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 10px 25px rgba(32, 173, 150, 0.3);
+        }
+
+        .score-circle b {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .score-circle span {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .criteria-bar {
+            margin-bottom: 12px;
+        }
+
+        .criteria-bar-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+
+        /* PARENT PORTAL & TELEGRAM PREVIEW */
+        .tg-phone {
+            background: #0e1621;
+            color: white;
+            border-radius: 26px;
+            padding: 18px;
+            border: 4px solid #1e293b;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+        }
+
+        .tg-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 16px;
+        }
+
+        .tg-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: white;
+            padding: 4px;
+            object-fit: contain;
+        }
+
+        .tg-bubble {
+            background: #182533;
+            border-radius: 16px 16px 16px 4px;
+            padding: 14px 16px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--primary);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tg-time {
+            text-align: right;
+            font-size: 11px;
+            color: #6c7883;
+            margin-top: 6px;
+        }
+
+        /* ADMIN STATS */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 22px;
+            border-radius: 20px;
+            border: 2px solid #0f172a;
+            box-shadow: 5px 5px 0px #0f172a;
+        }
+
+        .stat-box span {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 700;
+        }
+
+        .stat-box h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 8px 0 4px;
+            color: var(--dark);
+        }
+
+        .stat-box small {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        table.leads-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+        }
+
+        table.leads-table th, table.leads-table td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13.5px;
+        }
+
+        table.leads-table th {
+            color: var(--gray);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-paid { background: #dcfce7; color: #15803d; }
+        .status-pending { background: #fef3c7; color: #b45309; }
+
+        .attendance-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .att-day {
+            flex: 1;
+            min-width: 70px;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .att-present { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+        .att-late { background: #fef3c7; color: #b45309; border: 1px solid #fde047; }
+
+        @media (max-width: 768px) {
+            .topbar { justify-content: center; }
+            .role-tabs { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <img src="1000008435.png" alt="Karakul International School">
+            <div class="brand-text">
+                <h1>KARAKUL INTERNATIONAL SCHOOL</h1>
+                <span>✨ KIS EduOS & AI Platforma v1.0</span>
+            </div>
+        </a>
+
+        <div class="role-tabs">
+            <button class="role-tab active" onclick="switchTab('exam', this)">🎯 1. Online Blok-Test & Mock</button>
+            <button class="role-tab" onclick="switchTab('ai', this)">🤖 2. AI IELTS & Math Tekshiruvchi</button>
+            <button class="role-tab" onclick="switchTab('parent', this)">👨‍👩‍👧 3. Ota-onalar Boti</button>
+            <button class="role-tab" onclick="switchTab('admin', this)">📊 4. Rahbar Paneli (CRM)</button>
+        </div>
+
+        <a href="index.html" class="back-site-btn">← Asosiy saytga</a>
+    </header>
+
+    <div class="main-container">
+
+        <!-- DEMO BANNER -->
+        <div class="demo-banner">
+            <div class="demo-banner-left">
+                <h2>Karakul International School — <span>Raqamli AI Ekotizimi</span></h2>
+                <p>O'quvchilar uchun avtomatik SAT/IELTS/Blok-test, ota-onalar uchun Telegram nazorat boti va yangi o'quvchilar voronkasi.</p>
+            </div>
+            <div class="live-pill">
+                <span class="live-dot"></span> Tizim Ishchi Holatda (Demo)
+            </div>
+        </div>
+
+        <!-- =======================================================
+             MODULE 1: STUDENT ONLINE BLOK-TEST & DIAGNOSTIC EXAM
+        ======================================================== -->
+        <section id="tab-exam" class="module-view active">
+            <div class="grid-3">
+                <div class="card subject-card selected" id="subj-math" onclick="selectSubject('math')">
+                    <div class="subject-icon">➗</div>
+                    <span class="badge badge-green">Eng ommabop</span>
+                    <h3>Matematika (SAT & DTM)</h3>
+                    <p>Qorako'l metodikasi asosida Milliy sertifikat, OTM va xalqaro SAT Math sinov testi.</p>
+                    <div class="subject-meta">
+                        <span>⏱ 10 daqiqa (Demo: 3 savol)</span>
+                        <span>🏆 AI Tahlil bilan</span>
+                    </div>
+                </div>
+
+                <div class="card subject-card" id="subj-english" onclick="selectSubject('english')">
+                    <div class="subject-icon">🇬🇧</div>
+                    <span class="badge badge-purple">IELTS 7.5+ & CEFR</span>
+                    <h3>Ingliz tili (Diagnostic)</h3>
+                    <p>Grammatika, Reading va Academic Vocabulary darajasini aniqlash hamda kursga tavsiya.</p>
+                    <div class="subject-meta">
+                        <span>⏱ 10 daqiqa (Demo: 3 savol)</span>
+                        <span>🏆 Daraja sertifikati</span>
+                    </div>
+                </div>
+
+                <div class="card subject-card" id="subj-physics" onclick="selectSubject('physics')">
+                    <div class="subject-icon">🧪</div>
+                    <span class="badge badge-orange">Blok-Test</span>
+                    <h3>Fizika va Aniq Fanlar</h3>
+                    <p>Oylik blok-test savollari va mukofotli olimpiada saralash bosqichi.</p>
+                    <div class="subject-meta">
+                        <span>⏱ 10 daqiqa (Demo: 3 savol)</span>
+                        <span>💰 Grant & Chegirma</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIVE QUIZ AREA -->
+            <div class="card-soft" id="quiz-box">
+                <div class="quiz-header">
+                    <div>
+                        <span class="badge badge-green" id="quiz-subject-title">Matematika (SAT & Milliy Sertifikat)</span>
+                        <h3 id="quiz-progress-text" style="font-size: 18px; font-weight: 800;">Savol 1 / 3</h3>
+                    </div>
+                    <div class="timer-box">
+                        ⏳ <span id="exam-timer">09:45</span>
+                    </div>
+                </div>
+
+                <div id="quiz-question-container">
+                    <div class="question-text" id="question-title">Yuklanmoqda...</div>
+                    <div class="options-list" id="options-container"></div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                        <span style="font-size: 13px; color: var(--gray);">💡 Test yakunida AI har bir xatoni yechimi bilan tushuntirib beradi.</span>
+                        <button class="btn-primary" onclick="nextQuestion()" id="next-btn">Keyingi savol →</button>
+                    </div>
+                </div>
+
+                <!-- RESULT & LEAD CAPTURE -->
+                <div id="quiz-result-container" style="display: none;">
+                    <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap; background: var(--primary-light); padding: 24px; border-radius: 18px; margin-bottom: 24px;">
+                        <div class="score-circle">
+                            <b id="final-score-num">100%</b>
+                            <span>NATIJA</span>
+                        </div>
+                        <div style="flex: 1;">
+                            <span class="badge badge-green">🎉 AI Diagnostika Xulosasi</span>
+                            <h3 id="result-headline" style="font-size: 22px; font-weight: 800; margin-bottom: 6px;">Ajoyib natija! Sizda yuqori potensial bor.</h3>
+                            <p id="result-desc" style="color: var(--dark-2); font-size: 14.5px; line-height: 1.5;"></p>
+                        </div>
+                    </div>
+
+                    <h4 style="font-size: 16px; font-weight: 800; margin-bottom: 12px;">🧠 Savollarning AI Yechimi va Tahlili:</h4>
+                    <div id="ai-explanations-list" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px;"></div>
+
+                    <!-- VORONKA: REGISTER FOR COURSE -->
+                    <div style="background: #0f172a; color: white; padding: 24px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;">
+                        <div>
+                            <h4 style="font-size: 18px; font-weight: 800; color: #2dd4bf; margin-bottom: 4px;">🎁 Natijangiz uchun 1-oyga 15% chegirma berildi!</h4>
+                            <p style="font-size: 13.5px; color: #cbd5e1;">Raqamingizni qoldiring — natijangiz avtomatik ravishda Admin panelga tushadi va sizni mos guruhga taklif qilamiz.</p>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <input type="text" id="lead-name" placeholder="Ismingiz..." style="padding: 12px 15px; border-radius: 10px; border: none; font-weight: 600;">
+                            <input type="tel" id="lead-phone" placeholder="+998 90 123 45 67" style="padding: 12px 15px; border-radius: 10px; border: none; font-weight: 600;">
+                            <button class="btn-primary" onclick="saveStudentLead()">Chegirmani band qilish</button>
+                            <button class="btn-secondary" onclick="restartQuiz()">🔄 Qayta topshirish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             MODULE 2: AI IELTS WRITING & MATH EXAMINER
+        ======================================================== -->
+        <section id="tab-ai" class="module-view">
+            <div class="grid-2">
+                <div class="card">
+                    <span class="badge badge-purple">🤖 Gemini AI Examiner</span>
+                    <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">IELTS Writing & Matematika AI Tekshiruvchi</h3>
+                    <p style="color: var(--gray); font-size: 14px; margin-bottom: 16px;">
+                        O'qituvchilarning vaqtini 80% ga tejang: o'quvchi yozgan Essay yoki misolni AI 10 soniyada tekshirib, Band Score va xatolar tahlilini chiqarib beradi.
+                    </p>
+
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                        <button class="btn-secondary" onclick="loadSampleEssay('band6')">📄 Namuna 1: O'quvchi inshosi (Band 6.0)</button>
+                        <button class="btn-secondary" onclick="loadSampleEssay('band75')">📄 Namuna 2: Kuchli Essay (Band 7.5)</button>
+                    </div>
+
+                    <textarea id="essay-input" class="ai-input" placeholder="IELTS Writing Task 2 inshosini shu yerga yozing yoki yuqoridagi tayyor namunalardan birini bosing...">Some people think that universities should provide graduates with the knowledge and skills needed in the workplace. In my opinion, I agree that practical skills is very important for students because they need find good job after graduation. Firstly, many company want workers who have experience and practical knowledge. If university only teach theory, student will face many difficulty in real work.</textarea>
+
+                    <button class="btn-primary" onclick="runAICheck()" id="ai-check-btn" style="width: 100%; justify-content: center;">
+                        ✨ AI orqali tekshirish va Band Score hisoblash
+                    </button>
+                </div>
+
+                <!-- AI RESULT PANEL -->
+                <div class="card-soft" id="ai-result-panel">
+                    <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border);">
+                        <div class="score-circle" id="ai-band-circle">
+                            <b id="ai-band-score">6.0</b>
+                            <span>IELTS BAND</span>
+                        </div>
+                        <div>
+                            <span class="badge badge-green">⚡ 2.4 soniyada tekshirildi</span>
+                            <h3 style="font-size: 19px; font-weight: 800;">AI Ekspert Xulosasi</h3>
+                            <p style="font-size: 13px; color: var(--gray);">Karakul International School Academic AI mezoni bo'yicha</p>
+                        </div>
+                    </div>
+
+                    <div class="criteria-bar">
+                        <div class="criteria-bar-top"><span>Task Response (Mavzuni ochib berish)</span><b id="crit-tr">6.5 / 9.0</b></div>
+                        <div class="progress-track"><div class="progress-fill" id="bar-tr" style="width: 72%;"></div></div>
+                    </div>
+                    <div class="criteria-bar">
+                        <div class="criteria-bar-top"><span>Coherence & Cohesion (Bog'liqlik)</span><b id="crit-cc">6.0 / 9.0</b></div>
+                        <div class="progress-track"><div class="progress-fill" id="bar-cc" style="width: 66%;"></div></div>
+                    </div>
+                    <div class="criteria-bar">
+                        <div class="criteria-bar-top"><span>Lexical Resource (So'z boyligi)</span><b id="crit-lr">6.0 / 9.0</b></div>
+                        <div class="progress-track"><div class="progress-fill" id="bar-lr" style="width: 66%;"></div></div>
+                    </div>
+                    <div class="criteria-bar" style="margin-bottom: 20px;">
+                        <div class="criteria-bar-top"><span>Grammatical Range & Accuracy (Grammatika)</span><b id="crit-gr">5.5 / 9.0</b></div>
+                        <div class="progress-track"><div class="progress-fill" id="bar-gr" style="width: 61%;"></div></div>
+                    </div>
+
+                    <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 10px;">🔍 Topilgan xatolar va Band 7.5+ uchun tavsiyalar:</h4>
+                    <div id="ai-corrections" style="display: flex; flex-direction: column; gap: 10px; font-size: 13.5px;">
+                        <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 10px 14px; border-radius: 8px;">
+                            ❌ <s>"practical skills is very important"</s> → ✅ <b>"practical skills are vital / indispensable"</b> (Ko'plikdagi ot bilan <i>are</i> ishlatiladi).
+                        </div>
+                        <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 10px 14px; border-radius: 8px;">
+                            ❌ <s>"they need find good job"</s> → ✅ <b>"they need to secure a competitive job"</b> (<i>need + to infinitive</i> va artikl tushib qolgan).
+                        </div>
+                        <div style="background: #f0fdf4; border-left: 4px solid #10b981; padding: 10px 14px; border-radius: 8px;">
+                            💡 <b>AI Maslahat:</b> Kirish qismida fikringiz aniq, lekin 2-abzatsda real misol (masalan, IT yoki muhandislik sohasi) keltirsangiz, Task Response 7.0+ ga ko'tariladi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             MODULE 3: PARENT PORTAL & TELEGRAM BOT SIMULATOR
+        ======================================================== -->
+        <section id="tab-parent" class="module-view">
+            <div class="grid-2">
+                <div class="card">
+                    <span class="badge badge-green">👨‍👩‍👧 Ota-onalar Nazorati</span>
+                    <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">O'quvchi Davomati va O'zlashtirish Kabineti</h3>
+                    <p style="color: var(--gray); font-size: 14px; margin-bottom: 18px;">
+                        Ota-onalar farzandining darsga qachon kelganini va blok-test natijalarini jonli ko'rib turadi. Natijada o'quvchilar dars qoldirmaydi va oylik to'lovlar vaqtida to'lanadi.
+                    </p>
+
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <button class="btn-secondary" onclick="selectStudentProfile(0)">👤 Sardorbek Aliyev (SAT Math + IELTS)</button>
+                        <button class="btn-secondary" onclick="selectStudentProfile(1)">👤 Madina Karimova (Milliy Sertifikat)</button>
+                    </div>
+
+                    <div style="background: #f8fafc; padding: 18px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <div>
+                                <h4 id="st-name" style="font-size: 18px; font-weight: 800;">Sardorbek Aliyev (ID: #KIS-1042)</h4>
+                                <span id="st-group" style="font-size: 13px; color: var(--gray);">Guruh: SAT Math Intensive (Ustoz: J. Xudoyberdiyev)</span>
+                            </div>
+                            <span class="status-pill status-paid" id="st-pay-badge">✅ To'lov qilingan</span>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; margin-top: 14px;">
+                            <div style="background: white; padding: 12px; border-radius: 12px; border: 1px solid var(--border);">
+                                <span style="font-size: 11px; color: var(--gray); font-weight: 700;">DAVOMAT</span>
+                                <h4 id="st-att" style="font-size: 20px; font-weight: 800; color: var(--primary);">96%</h4>
+                            </div>
+                            <div style="background: white; padding: 12px; border-radius: 12px; border: 1px solid var(--border);">
+                                <span style="font-size: 11px; color: var(--gray); font-weight: 700;">OXIRGI BLOK-TEST</span>
+                                <h4 id="st-score" style="font-size: 20px; font-weight: 800; color: var(--dark);">189.4 ball</h4>
+                            </div>
+                            <div style="background: white; padding: 12px; border-radius: 12px; border: 1px solid var(--border);">
+                                <span style="font-size: 11px; color: var(--gray); font-weight: 700;">MARKAZ REYTINGI</span>
+                                <h4 id="st-rank" style="font-size: 20px; font-weight: 800; color: var(--purple);">Top #4</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 8px;">📅 Shu haftadagi darsga qatnashish:</h4>
+                    <div class="attendance-row">
+                        <div class="att-day att-present">Dush<br>✅ 14:00</div>
+                        <div class="att-day att-present">Chorsh<br>✅ 13:55</div>
+                        <div class="att-day att-late">Juma<br>⚠️ 14:12</div>
+                        <div class="att-day att-present">Shanba<br>🏆 Blok-test</div>
+                    </div>
+
+                    <div style="margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="btn-primary" onclick="sendParentBotAlert('attendance')">📲 "Darsga keldi" xabarini yuborib ko'rish</button>
+                        <button class="btn-secondary" onclick="sendParentBotAlert('score')">📊 "Blok-test natijasi" xabarini yuborish</button>
+                    </div>
+                </div>
+
+                <!-- TELEGRAM BOT PHONE SIMULATOR -->
+                <div class="tg-phone">
+                    <div class="tg-header">
+                        <img src="1000008435.png" alt="Bot" class="tg-avatar">
+                        <div>
+                            <h4 style="font-size: 15px; font-weight: 700;">Karakul International School Bot <span style="color: #38bdf8;">✔</span></h4>
+                            <span style="font-size: 12px; color: #38bdf8;">bot • Ota-onalar axborot tizimi</span>
+                        </div>
+                    </div>
+
+                    <div id="tg-messages-box" style="max-height: 390px; overflow-y: auto; padding-right: 4px;">
+                        <div class="tg-bubble">
+                            <b>🔔 DAVOMAT XABARNOMASI</b><br><br>
+                            Assalomu alaykum! Farzandingiz <b>Sardorbek Aliyev</b> bugun soat <b>13:55 da</b> Karakul International School o'quv markaziga darsga yetib keldi ✅<br><br>
+                            📚 <b>Fan:</b> Matematika (SAT & Milliy Sertifikat)<br>
+                            👨‍🏫 <b>Ustoz:</b> J. Xudoyberdiyev
+                            <div class="tg-time">13:55 ✓✓</div>
+                        </div>
+
+                        <div class="tg-bubble">
+                            <b>🏆 BLOK-TEST NATIJASI VA MUKOFOT!</b><br><br>
+                            Farzandingiz <b>Sardorbek Aliyev</b> haftalik blok-testda <b>189.4 ball (92%)</b> to'plab, guruhda <b>2-o'rinni</b> egalladi! 👏<br><br>
+                            📈 O'tgan oyga nisbatan o'sish: <b>+14.2 ball</b><br>
+                            💬 <b>Ustoz izohi:</b> <i>"Logarifm va trigonometriya mavzularini juda yaxshi o'zlashtirdi."</i>
+                            <div class="tg-time">17:20 ✓✓</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             MODULE 4: OWNER & ADMIN CRM DASHBOARD
+        ======================================================== -->
+        <section id="tab-admin" class="module-view">
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <span>FAOL O'QUVCHILAR</span>
+                    <h3>542 nafar</h3>
+                    <small>↑ Shu oyda +48 ta yangi o'quvchi</small>
+                </div>
+                <div class="stat-box">
+                    <span>ONLINE BLOK-TEST TOPSHIRGANLAR</span>
+                    <h3 id="stat-tests-count">1,284 ta</h3>
+                    <small>↑ O'qituvchilarning 95 soat vaqti tejaldi</small>
+                </div>
+                <div class="stat-box">
+                    <span>BOT ORQALI TUSHGAN ARIZALAR</span>
+                    <h3 id="stat-leads-count">68 ta</h3>
+                    <small>↑ Bepul diagnostika voronkasidan</small>
+                </div>
+                <div class="stat-box">
+                    <span>OYLIK TO'LOV YIG'ILISHI</span>
+                    <h3>94.5%</h3>
+                    <small>↑ Avto-eslatma bot ulangandan so'ng +22%</small>
+                </div>
+            </div>
+
+            <div class="card-soft">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 16px;">
+                    <div>
+                        <span class="badge badge-green">🔥 Jonli Voronka (Leads)</span>
+                        <h3 style="font-size: 20px; font-weight: 800;">Online Test topshirib, kursga yozilgan yangi o'quvchilar</h3>
+                    </div>
+                    <button class="btn-primary" onclick="sendBulkPaymentReminder()" id="bulk-remind-btn">
+                        🔔 Qarzdor o'quvchilar ota-onasiga Telegram eslatma yuborish
+                    </button>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="leads-table">
+                        <thead>
+                            <tr>
+                                <th>O'quvchi F.I.Sh</th>
+                                <th>Telefon raqami</th>
+                                <th>Tanlagan yo'nalishi</th>
+                                <th>Diagnostika bali</th>
+                                <th>Holati</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-leads-tbody">
+                            <tr>
+                                <td><b>Azizbek Рахimov</b></td>
+                                <td>+998 99 451 22 10</td>
+                                <td>Matematika (SAT & DTM)</td>
+                                <td><b>86% (Yuqori)</b></td>
+                                <td><span class="status-pill status-paid">Yangi ariza (15% chegirma)</span></td>
+                            </tr>
+                            <tr>
+                                <td><b>Sevinch Бозорова</b></td>
+                                <td>+998 91 402 88 19</td>
+                                <td>Ingliz tili (IELTS)</td>
+                                <td><b>67% (Intermediate)</b></td>
+                                <td><span class="status-pill status-pending">Qo'ng'iroq kutilmoqda</span></td>
+                            </tr>
+                            <tr>
+                                <td><b>Javohir Нормуродов</b></td>
+                                <td>+998 93 681 04 77</td>
+                                <td>Fizika va Aniq fanlar</td>
+                                <td><b>92% (Olimpiada guruhi)</b></td>
+                                <td><span class="status-pill status-paid">Guruhga qo'shildi</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Fix minor typo in static row on load & initialize quiz
+        const QUESTION_BANK = {
+            math: {
+                title: "Matematika (SAT & Milliy Sertifikat)",
+                questions: [
+                    {
+                        q: "1. Agar log₂(x - 3) + log₂(x + 1) = 5 bo'lsa, x ning qiymatini toping.",
+                        options: ["x = 7", "x = 5", "x = 9", "x = 6"],
+                        correct: 0,
+                        explanation: "log₂((x-3)(x+1)) = 5 ⇒ (x-3)(x+1) = 32 ⇒ x² - 2x - 35 = 0. Ildizlari: x = 7 va x = -5 (x > 3 shartga ko'ra x = 7)."
+                    },
+                    {
+                        q: "2. [SAT Math] If 3x + 2y = 19 and x - y = 3, what is the value of x + y?",
+                        options: ["5", "7", "8", "9"],
+                        correct: 1,
+                        explanation: "Ikkinchi tenglamadan x = y + 3. Birinchisiga qo'ysak: 3(y+3) + 2y = 19 ⇒ 5y = 10 ⇒ y = 2, x = 5. Demak, x + y = 7."
+                    },
+                    {
+                        q: "3. Arifmetik progressiyada a₁ = 4 va d = 3 bo'lsa, dastlabki 10 ta hadining yig'indisini (S₁₀) toping.",
+                        options: ["155", "175", "165", "180"],
+                        correct: 1,
+                        explanation: "S₁₀ = (2a₁ + 9d)·10 / 2 = (8 + 27)·5 = 35 · 5 = 175."
+                    }
+                ]
+            },
+            english: {
+                title: "Ingliz tili (IELTS & CEFR Diagnostic)",
+                questions: [
+                    {
+                        q: "1. Hardly _______ the office when the phone started ringing incessantly.",
+                        options: ["I had entered", "had I entered", "did I enter", "I entered"],
+                        correct: 1,
+                        explanation: "'Hardly ... when' inversiya qoidasiga ko'ra gap boshida kelsa, yordamchi fe'l egadan oldinga chiqadi: 'Hardly had I entered...' (C1/IELTS 7.5 strukturasi)."
+                    },
+                    {
+                        q: "2. [IELTS Vocabulary] The government implemented stringent measures to _______ inflation.",
+                        options: ["curb", "provoke", "Deteriorate", "amplify"],
+                        correct: 0,
+                        explanation: "'To curb inflation' — inflyatsiyani jilovlamoq/cheklamoq degan ma'noni anglatadi (Academic Collocation)."
+                    },
+                    {
+                        q: "3. If she _______ more diligently last semester, she would be studying at a top university now.",
+                        options: ["studied", "would study", "had studied", "has studied"],
+                        correct: 2,
+                        explanation: "Mixed Conditional: O'tgan zamondagi shart (If + Past Perfect: had studied) hozirgi natijaga (would be studying) ta'sir qilmoqda."
+                    }
+                ]
+            },
+            physics: {
+                title: "Fizika va Aniq Fanlar (Blok-Test)",
+                questions: [
+                    {
+                        q: "1. Massasi 2 kg bo'lgan jism 10 m/s tezlik bilan harakatlanmoqda. Uning kinetik energiyasini toping.",
+                        options: ["50 J", "100 J", "200 J", "20 J"],
+                        correct: 1,
+                        explanation: "E_k = m·v² / 2 = 2 · 100 / 2 = 100 J."
+                    },
+                    {
+                        q: "2. Qarshiliklari 6 Om va 3 Om bo'lgan ikkita o'tkazgich parallel ulangan. Umumiy qarshilikni toping.",
+                        options: ["9 Om", "2 Om", "4.5 Om", "1.5 Om"],
+                        correct: 1,
+                        explanation: "R_um = (R₁ · R₂) / (R₁ + R₂) = (6 · 3) / (6 + 3) = 18 / 9 = 2 Om."
+                    },
+                    {
+                        q: "3. Erkin tushayotgan jism 3 soniyada qancha yo'l bosib o'tadi? (g = 10 m/s²)",
+                        options: ["30 m", "45 m", "15 m", "90 m"],
+                        correct: 1,
+                        explanation: "h = g·t² / 2 = 10 · 9 / 2 = 45 metr."
+                    }
+                ]
+            }
+        };
+
+        let currentSubj = 'math';
+        let currentQIndex = 0;
+        let userAnswers = [];
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.module-view').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.role-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function selectSubject(subj) {
+            currentSubj = subj;
+            document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById('subj-' + subj).classList.add('selected');
+            restartQuiz();
+        }
+
+        function renderQuestion() {
+            const pack = QUESTION_BANK[currentSubj];
+            const qObj = pack.questions[currentQIndex];
+            document.getElementById('quiz-subject-title').textContent = pack.title;
+            document.getElementById('quiz-progress-text').textContent = `Savol ${currentQIndex + 1} / ${pack.questions.length}`;
+            document.getElementById('question-title').textContent = qObj.q;
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            qObj.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQIndex] === idx;
+                const btn = document.createElement('button');
+                btn.className = 'option-btn' + (isSelected ? ' selected' : '');
+                btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${opt}</span>`;
+                btn.onclick = () => {
+                    userAnswers[currentQIndex] = idx;
+                    renderQuestion();
+                };
+                container.appendChild(btn);
+            });
+
+            document.getElementById('next-btn').textContent =
+                currentQIndex === pack.questions.length - 1 ? "Testni yakunlash va AI Tahlil →" : "Keyingi savol →";
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQIndex] === undefined) {
+                alert("Iltimos, javob variantlaridan birini tanlang!");
+                return;
+            }
+            const pack = QUESTION_BANK[currentSubj];
+            if (currentQIndex < pack.questions.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            const pack = QUESTION_BANK[currentSubj];
+            let correctCount = 0;
+            const expList = document.getElementById('ai-explanations-list');
+            expList.innerHTML = '';
+
+            pack.questions.forEach((qObj, idx) => {
+                const isRight = userAnswers[idx] === qObj.correct;
+                if (isRight) correctCount++;
+
+                const item = document.createElement('div');
+                item.style.padding = '14px 16px';
+                item.style.borderRadius = '12px';
+                item.style.background = isRight ? '#f0fdf4' : '#fef2f2';
+                item.style.borderLeft = isRight ? '4px solid #10b981' : '4px solid #ef4444';
+                item.style.fontSize = '13.5px';
+                item.innerHTML = `
+                    <b>${isRight ? '✅ To\'g\'ri' : '❌ Xato'} — ${qObj.q}</b><br>
+                    <span style="color: #334155;">To'g'ri javob: <b>${qObj.options[qObj.correct]}</b> | 💡 <i>${qObj.explanation}</i></span>
+                `;
+                expList.appendChild(item);
+            });
+
+            const pct = Math.round((correctCount / pack.questions.length) * 100);
+            document.getElementById('final-score-num').textContent = pct + '%';
+            document.getElementById('result-headline').textContent =
+                pct >= 66 ? `Ajoyib natija (${correctCount}/${pack.questions.length})! Siz Intensive guruhga mos kelasiz.` :
+                            `Natijangiz: ${correctCount}/${pack.questions.length}. Sizga Foundation + Tezkor guruhimizni tavsiya qilamiz!`;
+            document.getElementById('result-desc').textContent =
+                `Karakul International School AI tizimi sizning javoblaringizni tahlil qildi. Quyida har bir savolning batafsil yechimi bilan tanishing.`;
+
+            document.getElementById('quiz-question-container').style.display = 'none';
+            document.getElementById('quiz-result-container').style.display = 'block';
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            userAnswers = [];
+            document.getElementById('quiz-question-container').style.display = 'block';
+            document.getElementById('quiz-result-container').style.display = 'none';
+            renderQuestion();
+        }
+
+        function saveStudentLead() {
+            const name = document.getElementById('lead-name').value.trim();
+            const phone = document.getElementById('lead-phone').value.trim();
+            if (!name || !phone) {
+                alert("Iltimos, ismingiz va telefon raqamingizni kiriting!");
+                return;
+            }
+            const tbody = document.getElementById('admin-leads-tbody');
+            const pct = document.getElementById('final-score-num').textContent;
+            const subjTitle = QUESTION_BANK[currentSubj].title;
+
+            const tr = document.createElement('tr');
+            tr.style.background = '#ecfdf5';
+            tr.innerHTML = `
+                <td><b>${name}</b></td>
+                <td>${phone}</td>
+                <td>${subjTitle}</td>
+                <td><b>${pct}</b></td>
+                <td><span class="status-pill status-paid">🔥 Hozirgina kelib tushdi (15% chegirma)</span></td>
+            `;
+            tbody.prepend(tr);
+
+            const countEl = document.getElementById('stat-leads-count');
+            countEl.textContent = (parseInt(countEl.textContent) + 1) + ' ta';
+
+            alert(`Tabriklaymiz, ${name}! Sizning natijangiz va 15% chegirmangiz Rahbar Paneliga (CRM) qo'shildi. "📊 4. Rahbar Paneli" bo'limiga o'tib ko'rishingiz mumkin!`);
+        }
+
+        // MODULE 2: AI EXAMINER
+        function loadSampleEssay(type) {
+            const box = document.getElementById('essay-input');
+            if (type === 'band6') {
+                box.value = "Some people think that universities should provide graduates with the knowledge and skills needed in the workplace. In my opinion, I agree that practical skills is very important for students because they need find good job after graduation. Firstly, many company want workers who have experience and practical knowledge.";
+            } else {
+                box.value = "It is frequently argued that tertiary education ought to prioritize equipping undergraduates with practical, career-oriented competencies rather than purely theoretical knowledge. I wholeheartedly concur with this perspective, as modern labor markets demand immediate adaptability and hands-on expertise.";
+            }
+            runAICheck(type);
+        }
+
+        function runAICheck(forcedType) {
+            const text = document.getElementById('essay-input').value.trim();
+            if (!text) return;
+            const isHigh = forcedType === 'band75' || text.includes('tertiary') || text.length > 260;
+
+            document.getElementById('ai-band-score').textContent = isHigh ? '7.5' : '6.0';
+            document.getElementById('crit-tr').textContent = isHigh ? '7.5 / 9.0' : '6.5 / 9.0';
+            document.getElementById('crit-cc').textContent = isHigh ? '8.0 / 9.0' : '6.0 / 9.0';
+            document.getElementById('crit-lr').textContent = isHigh ? '7.5 / 9.0' : '6.0 / 9.0';
+            document.getElementById('crit-gr').textContent = isHigh ? '7.5 / 9.0' : '5.5 / 9.0';
+
+            document.getElementById('bar-tr').style.width = isHigh ? '84%' : '72%';
+            document.getElementById('bar-cc').style.width = isHigh ? '88%' : '66%';
+            document.getElementById('bar-lr').style.width = isHigh ? '84%' : '66%';
+            document.getElementById('bar-gr').style.width = isHigh ? '84%' : '61%';
+
+            const corr = document.getElementById('ai-corrections');
+            if (isHigh) {
+                corr.innerHTML = `
+                    <div style="background: #f0fdf4; border-left: 4px solid #10b981; padding: 10px 14px; border-radius: 8px;">
+                        ✅ <b>Yuqori darajadagi akademik leksika:</b> <i>"tertiary education", "equipping undergraduates", "wholeheartedly concur"</i> — C1/C2 daraja!
+                    </div>
+                    <div style="background: #eff6ff; border-left: 4px solid #3b82f6; padding: 10px 14px; border-radius: 8px;">
+                        💡 <b>Band 8.0+ uchun tavsiya:</b> Ikkinchi abzatsda qarama-qarshi fikrni (concession clause: <i>"Admittedly, foundational theory remains indispensable in fields such as medicine..."</i>) qo'shing.
+                    </div>
+                `;
+            } else {
+                corr.innerHTML = `
+                    <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 10px 14px; border-radius: 8px;">
+                        ❌ <s>"practical skills is very important"</s> → ✅ <b>"practical skills are vital / indispensable"</b>
+                    </div>
+                    <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 10px 14px; border-radius: 8px;">
+                        ❌ <s>"many company want workers"</s> → ✅ <b>"numerous employers seek candidates"</b>
+                    </div>
+                    <div style="background: #f0fdf4; border-left: 4px solid #10b981; padding: 10px 14px; border-radius: 8px;">
+                        💡 <b>AI Maslahat:</b> Oddiy <i>"very important", "good job"</i> so'zlari o'rniga akademik sinonimlardan foydalansangiz, Lexical Resource +1.0 ballga oshadi.
+                    </div>
+                `;
+            }
+        }
+
+        // MODULE 3: PARENT PORTAL
+        const STUDENTS = [
+            { name: "Sardorbek Aliyev (ID: #KIS-1042)", group: "Guruh: SAT Math Intensive (Ustoz: J. Xudoyberdiyev)", att: "96%", score: "189.4 ball", rank: "Top #4", paid: true },
+            { name: "Madina Karimova (ID: #KIS-1089)", group: "Guruh: IELTS 7.5+ & Milliy Sertifikat", att: "100%", score: "IELTS Mock 7.0", rank: "Top #2", paid: true }
+        ];
+
+        function selectStudentProfile(idx) {
+            const s = STUDENTS[idx];
+            document.getElementById('st-name').textContent = s.name;
+            document.getElementById('st-group').textContent = s.group;
+            document.getElementById('st-att').textContent = s.att;
+            document.getElementById('st-score').textContent = s.score;
+            document.getElementById('st-rank').textContent = s.rank;
+        }
+
+        function sendParentBotAlert(type) {
+            const box = document.getElementById('tg-messages-box');
+            const name = document.getElementById('st-name').textContent.split('(')[0].trim();
+            const bubble = document.createElement('div');
+            bubble.className = 'tg-bubble';
+            if (type === 'attendance') {
+                bubble.innerHTML = `
+                    <b>🟢 JONLI DAVOMAT: DARSGA KIRDI</b><br><br>
+                    Hurmatli ota-ona! Farzandingiz <b>${name}</b> hozirgina Karakul International School darsiga kirdi.<br>
+                    🕒 Vaqt: Hozirgina | 📍 Filial: Chekirchi ko'chasi, 142-uy
+                    <div class="tg-time">Hozirgina ✓✓</div>
+                `;
+            } else {
+                bubble.innerHTML = `
+                    <b>📊 YANGI BLOK-TEST HISOBOTI</b><br><br>
+                    Farzandingiz <b>${name}</b> bugungi testda yuqori natija ko'rsatdi! Barcha xatolar tahlili o'quvchining shaxsiy kabinetiga yuklandi.
+                    <div class="tg-time">Hozirgina ✓✓</div>
+                `;
+            }
+            box.appendChild(bubble);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendBulkPaymentReminder() {
+            const btn = document.getElementById('bulk-remind-btn');
+            btn.textContent = "⏳ 14 ta ota-onaga Telegramdan xabar yuborilmoqda...";
+            setTimeout(() => {
+                btn.textContent = "✅ Barcha eslatmalar Telegram orqali yetkazildi!";
+                btn.style.background = "#10b981";
+            }, 1200);
+        }
+
+        // Countdown timer simulation
+        let secondsLeft = 585;
+        setInterval(() => {
+            if (secondsLeft > 0) secondsLeft--;
+            const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+            const s = String(secondsLeft % 60).padStart(2, '0');
+            document.getElementById('exam-timer').textContent = `${m}:${s}`;
+        }, 1000);
+
+        // Initialize first question
+        renderQuestion();
+    </script>
+</body>
+</html>
